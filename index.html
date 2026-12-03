@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="มุมพักใจ — เลือกมู้ดของวันนี้ แล้วเราจะเลือกบทความสั้นๆ คำคม ร้านกาแฟ และเพลงที่เข้ากับวันนี้ให้">
+<title>มุมพักใจ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky slim nav, one big green hero band, then wide sections. Moods are large colour tiles; quotes, cafes and playlists sit in sideways rails; the breathing exercise is a dark full-width band. */
+:root {
+  --color-1: #55C964;
+  --bg: #e6f5ea;
+  --surface: #f7fcf8;
+  --fg: #142a1c;
+  --muted: #47604f;
+  --line: #bfe0c7;
+  --accent: #cfa883;
+  --accent-ink: #2a1b10;
+  --accent-text: #85563a;
+  --sage: var(--color-1);
+  --sage-soft: #c3ecc9;
+  --c1: #1e4d33; --c1i: #f2fff5;
+  --c2: #c3ecc9; --c2i: #17301e;
+  --c3: #e3c9a8; --c3i: #3a2615;
+  --c4: #55c964; --c4i: #10261a;
+  --hero-bg: var(--color-1);
+  --hero-ink: #10261a;
+  --steam: #f4fff6;
+  --saucer: #f4fff6;
+  --dark-band: #14301f;
+  --dark-ink: #eaf8ee;
+  --font-display: "Prompt", "Noto Sans Thai", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --base: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1d14; --surface: #162a1d; --fg: #e4f3e8; --muted: #a3bfab; --line: #2a4a33;
+    --accent: #d9b28d; --accent-ink: #1a1410; --accent-text: #d9b28d; --sage-soft: #1f4a2c;
+    --c1: #1f4a2c; --c1i: #eaf8ee; --c2: #2b4d36; --c2i: #e4f3e8; --c3: #6a5038; --c3i: #fbefe0; --c4: #55c964; --c4i: #10261a;
+    --hero-bg: #1f4a2c; --hero-ink: #eaf8ee; --steam: #55c964; --saucer: #2b4d36;
+    --dark-band: #0a150e; --dark-ink: #e4f3e8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1d14; --surface: #162a1d; --fg: #e4f3e8; --muted: #a3bfab; --line: #2a4a33;
+  --accent: #d9b28d; --accent-ink: #1a1410; --accent-text: #d9b28d; --sage-soft: #1f4a2c;
+  --c1: #1f4a2c; --c1i: #eaf8ee; --c2: #2b4d36; --c2i: #e4f3e8; --c3: #6a5038; --c3i: #fbefe0; --c4: #55c964; --c4i: #10261a;
+  --hero-bg: #1f4a2c; --hero-ink: #eaf8ee; --steam: #55c964; --saucer: #2b4d36;
+  --dark-band: #0a150e; --dark-ink: #e4f3e8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--base); line-height: 1.8; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+.in { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sec { padding-block: clamp(40px, 7vw, 76px); scroll-margin-top: 72px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; margin: 0; line-height: 1.35; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent-text); }
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; border-radius: 8px; }
+.eyebrow { font-size: 0.8em; letter-spacing: 0.06em; font-weight: 500; opacity: 0.8; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 12; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px; min-height: 64px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.3em; }
+.links { display: flex; gap: 4px; }
+.links button { font: inherit; font-weight: 500; font-size: 0.9em; background: none; border: 0; color: var(--fg); padding: 8px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; }
+.links button:hover { background: var(--sage-soft); }
+.size { display: flex; align-items: center; gap: 6px; }
+.size span { font-size: 0.75em; color: var(--muted); margin-right: 4px; }
+.sbtn { font: inherit; min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.sbtn[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+/* hero */
+.hero-band { background: var(--hero-bg); color: var(--hero-ink); }
+.hero-band .in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: center; padding-block: clamp(36px, 7vw, 80px); }
+.hero-text { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; min-width: 0; }
+.hero-band h1 { font-size: clamp(2.3em, 8.5vw, 5.4em); line-height: 1.2; }
+.hero-band .lead { max-width: 44ch; font-size: 1.05em; opacity: 0.9; }
+.cup { width: min(100%, 300px); height: auto; justify-self: center; }
+.steam { fill: none; stroke: var(--steam); stroke-width: 3; stroke-linecap: round; animation: rise 3.6s ease-in-out infinite; }
+.steam.s2 { animation-delay: 0.9s; } .steam.s3 { animation-delay: 1.8s; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(-8px); } }
+
+/* buttons */
+.btn { font: inherit; font-weight: 600; padding: 12px 28px; min-height: 48px; border-radius: 999px; border: 0; background: var(--hero-ink); color: var(--hero-bg); cursor: pointer; }
+.sh { font: inherit; font-size: 0.8em; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--fg); background: transparent; color: var(--fg); text-decoration: none; cursor: pointer; }
+.sh.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.share { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* section heads */
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.sec-head h2 { font-size: clamp(1.6em, 5vw, 2.6em); }
+.sec-head p { color: var(--muted); max-width: 54ch; margin-top: 6px; font-size: 0.9em; }
+.sec-sub { margin-top: clamp(36px, 6vw, 56px); }
+.mood-now { color: var(--accent-text); }
+.ctrls { display: flex; gap: 8px; }
+.rbtn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--fg); background: var(--surface); color: var(--fg); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.rbtn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* mood tiles */
+.moods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mood { position: relative; font: inherit; text-align: left; border: 0; border-radius: 24px; padding: 20px; min-height: 280px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; background: var(--cx); color: var(--cxi); transition: transform 0.2s ease; }
+.mood:hover { transform: translateY(-2px); }
+.mood[data-k="tired"] { --cx: var(--c1); --cxi: var(--c1i); }
+.mood[data-k="chill"] { --cx: var(--c2); --cxi: var(--c2i); }
+.mood[data-k="past"] { --cx: var(--c3); --cxi: var(--c3i); }
+.mood[data-k="fresh"] { --cx: var(--c4); --cxi: var(--c4i); }
+.mood svg { width: 36px; height: 36px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: auto; }
+.mood b { font-family: var(--font-display); font-weight: 700; font-size: 1.2em; line-height: 1.4; }
+.mood span { font-size: 0.8em; line-height: 1.6; opacity: 0.88; }
+.mood[aria-pressed="true"] { outline: 3px solid var(--fg); outline-offset: 3px; }
+.mood[aria-pressed="true"]::after { content: "กำลังดูอยู่"; position: absolute; top: 16px; right: 16px; font-size: 0.7em; font-weight: 600; background: var(--fg); color: var(--bg); padding: 2px 12px; border-radius: 999px; line-height: 1.7; }
+
+/* article */
+.article { background: var(--surface); border-radius: 28px; padding: clamp(24px, 5vw, 56px); display: flex; flex-direction: column; gap: 18px; }
+.article h3 { font-size: clamp(1.6em, 4vw, 2.6em); }
+.article p { font-size: 1.1em; line-height: 2; max-width: 40em; }
+
+/* rails */
+.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; scrollbar-color: var(--sage) transparent; }
+.rail > * { flex: 0 0 min(78%, 320px); scroll-snap-align: start; min-width: 0; }
+
+.qcard { display: flex; flex-direction: column; gap: 12px; }
+.qface { aspect-ratio: 4 / 5; max-width: 100%; border-radius: 24px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: var(--c1); color: var(--c1i); }
+.qcard:nth-child(4n+2) .qface { background: var(--c2); color: var(--c2i); }
+.qcard:nth-child(4n+3) .qface { background: var(--c3); color: var(--c3i); }
+.qcard:nth-child(4n+4) .qface { background: var(--c4); color: var(--c4i); }
+.qface p { font-family: var(--font-display); font-weight: 600; font-size: 1.35em; line-height: 1.7; }
+.qface small { opacity: 0.75; letter-spacing: 0.06em; }
+.hint { font-size: 0.8em; color: var(--muted); max-width: 64ch; margin-top: 8px; }
+
+/* cafes */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
+.filters label { font-size: 0.85em; color: var(--muted); }
+.sel { font: inherit; font-size: 0.9em; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--fg); background: var(--surface); color: var(--fg); cursor: pointer; }
+.cafe { background: var(--surface); border-radius: 24px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 14px; }
+.cafe::before { content: ""; aspect-ratio: 16 / 10; border-radius: 14px; background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.28), transparent 55%), var(--c1); }
+.cafe:nth-child(4n+2)::before { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.28), transparent 55%), var(--c3); }
+.cafe:nth-child(4n+3)::before { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.28), transparent 55%), var(--c4); }
+.cafe:nth-child(4n+4)::before { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.28), transparent 55%), var(--c2); }
+.cafe > * { margin-left: 8px; margin-right: 8px; }
+.cafe h3 { font-size: 1.2em; overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 0.72em; font-weight: 500; padding: 2px 12px; border-radius: 999px; background: var(--sage-soft); }
+.cafe dl { margin-top: 0; margin-bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 0.85em; }
+.cafe dt { color: var(--muted); }
+.cafe dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.empty { padding: 24px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); flex: 0 0 min(100%, 420px); }
+
+/* playlists */
+.list { background: var(--c1); color: var(--c1i); border-radius: 24px; padding: 24px; min-height: 260px; display: flex; flex-direction: column; gap: 10px; }
+.list:nth-child(4n+2) { background: var(--c2); color: var(--c2i); }
+.list:nth-child(4n+3) { background: var(--c3); color: var(--c3i); }
+.list:nth-child(4n+4) { background: var(--c4); color: var(--c4i); }
+.list .kind { font-size: 0.75em; letter-spacing: 0.06em; font-weight: 600; opacity: 0.8; }
+.list h3 { font-size: 1.4em; }
+.list p { font-size: 0.9em; opacity: 0.88; flex: 1; }
+.list .sh { border-color: currentColor; color: inherit; }
+.list .sh.primary { background: var(--c1i); color: var(--c1); border-color: var(--c1i); }
+.list:nth-child(4n+2) .sh.primary { background: var(--c2i); color: var(--c2); border-color: var(--c2i); }
+.list:nth-child(4n+3) .sh.primary { background: var(--c3i); color: var(--c3); border-color: var(--c3i); }
+.list:nth-child(4n+4) .sh.primary { background: var(--c4i); color: var(--c4); border-color: var(--c4i); }
+
+.vinyl { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; background: var(--surface); border-radius: 28px; padding: clamp(20px, 4vw, 40px); margin-bottom: 28px; }
+.turntable { width: 100%; max-width: 280px; height: auto; justify-self: center; }
+.disc { transform-origin: 108px 90px; animation: spin 7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.vinyl-text { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-width: 0; }
+.vinyl-text h3 { font-size: clamp(1.4em, 3.5vw, 2em); }
+.vinyl-text p { color: var(--muted); max-width: 46ch; font-size: 0.95em; }
+@media (max-width: 700px) { .vinyl { grid-template-columns: minmax(0, 1fr); } .turntable { max-width: 220px; } }
+@media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
+
+/* breathing band */
+.band-dark { background: var(--dark-band); color: var(--dark-ink); }
+.band-dark .in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.band-dark .sec-head { margin-bottom: 20px; }
+.band-dark .sec-head p { color: inherit; opacity: 0.8; }
+.band-dark .btn { background: var(--color-1); color: #10261a; }
+.breath { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.orb-wrap { width: 220px; height: 220px; display: grid; place-items: center; }
+.orb { width: 120px; height: 120px; border-radius: 50%; background: var(--color-1); transition: transform 4s ease-in-out; }
+.orb.in { transform: scale(1.7); } .orb.hold { transform: scale(1.7); transition-duration: 0.3s; } .orb.out { transform: scale(1); transition-duration: 6s; }
+.blabel { font-family: var(--font-display); font-weight: 600; font-size: 1.2em; min-height: 2em; }
+
+.example-note { font-size: 0.85em; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; padding: 14px 18px; margin-bottom: clamp(32px, 6vw, 56px); }
+footer.band-dark .in { display: flex; flex-direction: column; gap: 10px; padding-block: 48px; }
+footer .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6em, 5vw, 2.6em); line-height: 1.3; }
+footer p { opacity: 0.8; font-size: 0.9em; }
+footer a { color: var(--color-1); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 20px; border-radius: 999px; font-size: 0.85em; z-index: 30; }
+.fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 15; font: inherit; font-size: 0.8em; font-weight: 500; min-height: 44px; padding: 8px 20px; border-radius: 999px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+
+@media (max-width: 900px) {
+  .moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mood { min-height: 220px; }
+  .links { display: none; }
+}
+@media (max-width: 700px) {
+  .hero-band .in, .band-dark .in { grid-template-columns: minmax(0, 1fr); }
+  .cup { width: 150px; justify-self: end; }
+  .orb-wrap { width: 190px; height: 190px; }
+}
+@media (max-width: 480px) {
+  .size span { display: none; }
+  .mood { min-height: 190px; padding: 16px; }
+  .mood b { font-size: 1.05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .steam { animation: none; opacity: 0.8; }
+  .orb { transition: none !important; }
+}
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="in">
+    <div class="brand">มุมพักใจ</div>
+    <nav class="links" aria-label="ไปยังส่วนต่างๆ">
+      <button type="button" data-go="moodsec">เลือกมู้ด</button>
+      <button type="button" data-go="z1">อ่านสั้นๆ</button>
+      <button type="button" data-go="z2">ร้านกาแฟ</button>
+      <button type="button" data-go="z3">เพลง</button>
+    </nav>
+    <div class="size" role="group" aria-label="ขนาดตัวอักษร">
+      <span>ขนาดตัวอักษร</span>
+      <button class="sbtn" type="button" data-size="18" aria-pressed="true">ก</button>
+      <button class="sbtn" type="button" data-size="21" aria-pressed="false" style="font-size:1.2em">ก</button>
+      <button class="sbtn" type="button" data-size="24" aria-pressed="false" style="font-size:1.4em">ก</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero-band">
+  <div class="in">
+    <div class="hero-text">
+      <p class="eyebrow" id="greet">สำหรับทุกวัย ทุกจังหวะชีวิต</p>
+      <h1>วันนี้ใจคุณ<br>รู้สึกอย่างไร</h1>
+      <p class="lead">เลือกสักข้อที่ใกล้ที่สุด แล้วเราจะเลือกบทความสั้นๆ คำคม ร้านกาแฟ และเพลงที่เข้ากับวันนี้ให้</p>
+      <button class="btn" type="button" data-go="moodsec">เลือกมู้ดของวันนี้</button>
+    </div>
+    <svg class="cup" viewBox="0 0 120 120" aria-hidden="true"><path class="steam" d="M44 40c-6-8 6-12 0-22"/><path class="steam s2" d="M60 40c-6-8 6-12 0-22"/><path class="steam s3" d="M76 40c-6-8 6-12 0-22"/><ellipse cx="58" cy="106" rx="46" ry="7" fill="var(--saucer)"/><path d="M28 52h60v22a26 26 0 0 1-26 26h-8a26 26 0 0 1-26-26z" fill="var(--accent)"/><path d="M88 58h6a10 10 0 0 1 0 20h-8" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<section class="in sec" id="moodsec" aria-labelledby="moodh">
+  <div class="sec-head">
+    <div><h2 id="moodh">เลือกมู้ดของวันนี้</h2><p>กดที่การ์ด หน้าเว็บทั้งหมดด้านล่างจะเปลี่ยนตามมู้ดที่เลือก</p></div>
+  </div>
+  <div class="moods" id="moods" role="group" aria-label="เลือกความรู้สึก"></div>
+</section>
+
+<section class="in sec" id="z1" aria-labelledby="z1h" style="padding-top:0">
+  <div class="sec-head">
+    <h2 id="z1h">อ่านสั้นๆ สำหรับ<span class="mood-now" id="m1"></span></h2>
+  </div>
+  <article class="article" id="article"></article>
+
+  <div class="sec-head sec-sub">
+    <div><h2>การ์ดคำคม</h2><p>กดส่งต่อให้คนที่คิดถึง หรือคัดลอกข้อความไปวางใน IG Story</p></div>
+    <div class="ctrls">
+      <button class="rbtn" type="button" data-rail="quotes" data-dir="-1" aria-label="การ์ดก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rbtn" type="button" data-rail="quotes" data-dir="1" aria-label="การ์ดถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="rail" id="quotes" tabindex="0" role="region" aria-label="การ์ดคำคม เลื่อนซ้ายขวาได้"></div>
+  <p class="hint">Facebook และ LINE เปิดหน้าส่งต่อในแท็บใหม่ ส่วน IG Story เปิดจากหน้าเว็บไม่ได้ ให้กดคัดลอกข้อความ หรือแคปหน้าจอการ์ดแล้วอัปโหลดในแอป</p>
+</section>
+
+<section class="band-dark" id="breath" aria-labelledby="bh">
+  <div class="in sec">
+    <div>
+      <div class="sec-head">
+        <div><h2 id="bh">หายใจหนึ่งนาที</h2><p>หายใจเข้า 4 วินาที กลั้นสั้นๆ แล้วผ่อนออกช้าๆ 6 วินาที ทำซ้ำ 5 รอบ ดูวงกลมแล้วหายใจตามได้เลย</p></div>
+      </div>
+    </div>
+    <div class="breath">
+      <div class="orb-wrap"><div class="orb" id="orb" aria-hidden="true"></div></div>
+      <div class="blabel" id="blabel" aria-live="polite">พร้อมเมื่อคุณพร้อม</div>
+      <button class="btn" id="bbtn" type="button">เริ่มหายใจ</button>
+    </div>
+  </div>
+</section>
+
+<section class="in sec" id="z2" aria-labelledby="z2h">
+  <div class="sec-head">
+    <div><h2 id="z2h">ร้านกาแฟสำหรับ<span class="mood-now" id="m2"></span></h2><p>ร้านที่เงียบ ร่มรื่น หรืออบอุ่น กดหมุดเพื่อเปิดเส้นทางใน Google Maps</p></div>
+    <div class="ctrls">
+      <button class="rbtn" type="button" data-rail="cafes" data-dir="-1" aria-label="ร้านก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rbtn" type="button" data-rail="cafes" data-dir="1" aria-label="ร้านถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="filters">
+    <label for="prov">จังหวัด</label>
+    <select class="sel" id="prov"></select>
+  </div>
+  <div class="rail" id="cafes" tabindex="0" role="region" aria-label="รายการร้านกาแฟ เลื่อนซ้ายขวาได้"></div>
+</section>
+
+<section class="in sec" id="z3" aria-labelledby="z3h" style="padding-top:0">
+  <div class="sec-head">
+    <div><h2 id="z3h">เพลงสำหรับ<span class="mood-now" id="m3"></span></h2><p>เพลย์ลิสต์ที่คัดมาให้เข้ากับอารมณ์นี้ เลือกฟังบน YouTube หรือ Spotify</p></div>
+    <div class="ctrls">
+      <button class="rbtn" type="button" data-rail="lists" data-dir="-1" aria-label="เพลย์ลิสต์ก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rbtn" type="button" data-rail="lists" data-dir="1" aria-label="เพลย์ลิสต์ถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="vinyl">
+    <svg class="turntable" viewBox="0 0 240 170" aria-hidden="true">
+      <rect x="8" y="14" width="224" height="148" rx="14" fill="var(--c3)"/>
+      <g class="disc">
+        <circle cx="108" cy="90" r="62" fill="#101713"/>
+        <circle cx="108" cy="90" r="52" fill="none" stroke="#2a3a30" stroke-width="1.5"/>
+        <circle cx="108" cy="90" r="43" fill="none" stroke="#2a3a30" stroke-width="1.5"/>
+        <circle cx="108" cy="90" r="34" fill="none" stroke="#2a3a30" stroke-width="1.5"/>
+        <path d="M108 90 L108 28 A62 62 0 0 1 152 46 Z" fill="#ffffff" opacity="0.09"/>
+        <circle cx="108" cy="90" r="21" fill="var(--accent)"/>
+        <circle cx="108" cy="90" r="3.5" fill="#101713"/>
+      </g>
+      <circle cx="206" cy="40" r="10" fill="#f7fcf8"/>
+      <path d="M206 40 L158 104" stroke="#f7fcf8" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <rect x="146" y="98" width="18" height="10" rx="3" fill="#f7fcf8" transform="rotate(-53 155 103)"/>
+    </svg>
+    <div class="vinyl-text">
+      <p class="eyebrow">เปิดฟังได้เลย</p>
+      <h3>เพลย์ลิสต์ที่เจ้าของเว็บเลือก</h3>
+      <p>เปิดจาก YouTube Music แล้วฟังไปด้วยตอนอ่านหรือนั่งจิบกาแฟ เหมาะกับทุกมู้ด</p>
+      <a class="sh primary" href="https://music.youtube.com/playlist?list=PLOrXV4s8nl_EFoqdwEp7Q5Q2I5yW6z-zw" target="_blank" rel="noopener">เปิดเพลย์ลิสต์ใน YouTube Music</a>
+    </div>
+  </div>
+  <div class="rail" id="lists" tabindex="0" role="region" aria-label="เพลย์ลิสต์ เลื่อนซ้ายขวาได้"></div>
+</section>
+
+<div class="in">
+  <div class="example-note">ร้านกาแฟ 5 ร้านแรกเป็นร้านที่เจ้าของเว็บแนะนำ จุดเด่นและมุมถ่ายรูปจะเติมภายหลัง ส่วนเพลย์ลิสต์ในหน้านี้ยังเป็นตัวอย่าง</div>
+</div>
+
+<footer class="band-dark">
+  <div class="in">
+    <div class="big">พักได้เสมอ ไม่ต้องรีบ</div>
+    <p>ติดตามร้านและเพลงที่เลือกมาให้ได้ที่ <a href="https://www.instagram.com/crewbrewlus" target="_blank" rel="noopener">Instagram @crewbrewlus</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+<button class="fab" id="fab" type="button" hidden>เปลี่ยนมู้ด ↑</button>
+
+<script>
+/* ===== ข้อมูล แก้ตรงนี้ ===== */
+var SITE_URL = window.location.href;
+
+var MOODS = {
+  tired: {
+    label: "วันเหนื่อยล้าจากการทำงาน",
+    sub: "อยากวางทุกอย่างลงสักครู่",
+    short: "วันที่เหนื่อยจากงาน",
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  },
+  chill: {
+    label: "วันสบายๆ อยากอยู่กับตัวเอง",
+    sub: "ไม่ต้องคุยกับใคร ไม่ต้องรีบไปไหน",
+    short: "วันสบายๆ อยู่กับตัวเอง",
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>'
+  },
+  past: {
+    label: "คิดถึงวันวาน",
+    sub: "สำหรับผู้ใหญ่และวัยเก๋า ที่มีเรื่องราวให้ย้อนนึก",
+    short: "วันที่คิดถึงวันวาน",
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+  },
+  fresh: {
+    label: "ต้องการกำลังใจเริ่มต้นใหม่",
+    sub: "อยากเริ่มอีกครั้ง แต่ยังไม่แน่ใจ",
+    short: "วันที่อยากเริ่มใหม่",
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+  }
+};
+
+var ARTICLES = {
+  tired: { title: "ที่เหนื่อย เพราะคุณทำมามากแล้ว",
+    body: ["วันนี้คุณอาจตอบข้อความไปหลายสิบฉบับ ประชุมต่อเนื่อง และยังต้องคิดว่าเย็นนี้จะกินอะไร ความเหนื่อยที่ตามมาไม่ได้แปลว่าคุณทำได้ไม่ดี มันแค่บอกว่าคุณใช้แรงไปเยอะ",
+           "ก่อนจะทำอย่างอื่นต่อ ลองนั่งลงสักห้านาที วางโทรศัพท์ไว้ไกลมือ ดื่มน้ำหรือชาอุ่นๆ แล้วปล่อยให้หัวไม่ต้องคิดอะไร งานที่ค้างอยู่จะยังอยู่ตรงนั้นเมื่อคุณกลับไป แต่คุณจะกลับไปด้วยใจที่เบาขึ้น",
+           "คืนนี้ไม่ต้องสรุปว่าชีวิตเป็นอย่างไร แค่ผ่านวันนี้ไปให้ได้ก็เก่งมากพอแล้ว"] },
+  chill: { title: "อยู่กับตัวเองก็เป็นเวลาที่ดี",
+    body: ["บางวันเราไม่ได้เศร้า ไม่ได้เหนื่อย แค่ไม่อยากเจอใคร และนั่นไม่ใช่เรื่องผิดปกติ การอยู่กับตัวเองคือเวลาที่ใจได้จัดของที่กองอยู่ในหัวอย่างเงียบๆ",
+           "ลองทำสิ่งเล็กๆ ที่ไม่ต้องมีเป้าหมาย เดินเล่นช้าๆ ชงเครื่องดื่มที่ชอบ เปิดหน้าต่างให้ลมเข้า ไม่ต้องถ่ายรูปไม่ต้องบอกใคร ให้เป็นช่วงเวลาที่เป็นของคุณคนเดียว",
+           "ความสงบไม่ต้องไปหาที่ไกล บางครั้งมันอยู่ในแก้วกาแฟตรงหน้านี่เอง"] },
+  past: { title: "วันวานยังอยู่ในใจเสมอ",
+    body: ["เพลงเก่า กลิ่นอาหารที่คุ้นเคย หรือภาพถ่ายใบเก่า สิ่งเหล่านี้พาเรากลับไปยังวันที่เคยมีใครอยู่ข้างๆ การคิดถึงไม่ได้แปลว่าเรายึดติด แต่แปลว่าสิ่งนั้นมีค่ากับเรามาก",
+           "ลองเล่าเรื่องวันเก่าให้ใครสักคนฟัง หรือจดเรื่องที่ยังจำได้ลงสมุดเล่มเล็กๆ เรื่องราวของคุณเป็นสิ่งที่คนรุ่นหลังอยากรู้มากกว่าที่คุณคิด",
+           "วันนี้ที่นั่งอยู่ตรงนี้ก็เป็นอีกหน้าหนึ่งในเรื่องของคุณ และยังเขียนต่อได้เสมอ"] },
+  fresh: { title: "เริ่มใหม่ ไม่ต้องใหญ่ก็ได้",
+    body: ["การเริ่มต้นใหม่มักน่ากลัวเพราะเรามองไปที่ปลายทางไกลๆ แล้วรู้สึกว่ามันห่างเหลือเกิน ลองเปลี่ยนมามองแค่ก้าวแรกที่เล็กจนแทบไม่มีอะไรต้องกลัว",
+           "วันนี้อาจเป็นแค่การจัดโต๊ะ ส่งข้อความหาใครสักคน หรือเขียนความตั้งใจลงกระดาษหนึ่งบรรทัด ก้าวเล็กๆ ที่ทำซ้ำทุกวันพาไปไกลกว่าการรอให้พร้อมสมบูรณ์",
+           "ถ้าวันไหนล้ม ก็แค่ลุกขึ้นแล้วเริ่มอีกครั้ง ไม่มีใครนับว่าคุณเริ่มกี่รอบ"] }
+};
+
+var QUOTES = {
+  tired: ["พักไม่ใช่การยอมแพ้ แต่คือการเก็บแรงไว้เดินต่อ", "วันนี้เก่งมากแล้ว ที่เหลือพรุ่งนี้ค่อยว่ากัน", "ไม่ต้องแบกทุกอย่างไว้คนเดียวตลอดเวลา"],
+  chill: ["เวลาอยู่กับตัวเอง คือเวลาที่ใจได้พักหายใจ", "ไม่ต้องมีแผนก็ได้ วันนี้ขอแค่ใจสงบ", "กาแฟอุ่นๆ หนึ่งแก้ว กับเวลาเงียบๆ ก็พอแล้ว"],
+  past: ["ทุกวันที่ผ่านมา คือเรื่องราวที่เราสร้างไว้เอง", "คิดถึงได้เสมอ เพราะมันมีค่ากับเรามาก", "เพลงเก่าไม่เคยแก่ มันแค่รอให้เรากลับมาฟัง"],
+  fresh: ["ก้าวเล็กๆ ก็ยังนับว่าเป็นการเดินทาง", "ไม่ต้องพร้อมที่สุด ขอแค่กล้าเริ่ม", "วันพรุ่งนี้ยังว่างเปล่า รอให้คุณเขียนลงไป"]
+};
+
+/* mood: ใส่ได้หลายมู้ด highlight จุดเด่น photo มุมถ่ายรูป hours เวลาเปิด-ปิด url ลิงก์ Google Maps (ถ้าเว้นว่างจะค้นหาจากชื่อ) */
+var ALL = ["tired", "chill", "past", "fresh"];
+var CAFES = [
+  { name: "กาแฟอารมณ์ดี-มีสุข", province: "กาฬสินธุ์", zone: "ถ.ประดิษฐ์", address: "24/4 ถนนประดิษฐ์ เทศบาลเมืองกาฬสินธุ์ อ.เมืองกาฬสินธุ์ 46000", mood: ALL, highlight: "", photo: "", hours: "", url: "https://maps.app.goo.gl/dDveiTLeaBE91yde7" },
+  { name: "Gra drip - Bar drip Coffee", province: "กาฬสินธุ์", zone: "ถ.โสมพะมิตร", address: "288 ถนนโสมพะมิตร เทศบาลเมืองกาฬสินธุ์ อ.เมืองกาฬสินธุ์ 46000", mood: ALL, highlight: "", photo: "", hours: "", url: "https://maps.app.goo.gl/cGcNuY5gGieQ9eU19" },
+  { name: "B-HOUSE (บีเฮ้าส์ มัทฉะ)", province: "กาฬสินธุ์", zone: "ถ.สุจินดา", address: "65 4 ถนนสุจินดา เทศบาลเมืองกาฬสินธุ์ อ.เมืองกาฬสินธุ์ 46000", mood: ALL, highlight: "", photo: "", hours: "", url: "https://maps.app.goo.gl/U7QvWgDtW9vpFzZs6" },
+  { name: "Grace Espresso Bar", province: "ปทุมธานี", zone: "คลองหลวง", address: "อาคารสิริวิทยลักษณ์ 99 หมู่18 ต.คลองหนึ่ง อ.คลองหลวง ปทุมธานี 12120", mood: ALL, highlight: "", photo: "", hours: "", url: "" },
+  { name: "Garden Cafe'", province: "ขอนแก่น", zone: "กลางเมือง", address: "46 3 ถนนกลางเมือง ต.ในเมือง อ.เมืองขอนแก่น ขอนแก่น 40000", mood: ALL, highlight: "", photo: "", hours: "", url: "" }
+];
+
+/* kind ประเภท title ชื่อ desc คำอธิบาย yt / sp ลิงก์เพลย์ลิสต์จริง (ถ้าเว้นว่างจะค้นหาตามคำค้น q) */
+var LISTS = {
+  tired: [
+    { kind: "เพลงบรรเลง", title: "เปียโนผ่อนคลายหลังเลิกงาน", desc: "เสียงเปียโนช้าๆ ให้ไหล่ลดลง", q: "relaxing piano after work", yt: "", sp: "" },
+    { kind: "ป็อปอบอุ่นหัวใจ", title: "เพลงไทยฟังสบายตอนเย็น", desc: "เนื้อร้องอบอุ่น ไม่เร่งจังหวะ", q: "เพลงไทยฟังสบาย เย็นนี้", yt: "", sp: "" }
+  ],
+  chill: [
+    { kind: "เพลงบรรเลง", title: "กีตาร์อะคูสติกยามบ่าย", desc: "นั่งจิบกาแฟแล้วปล่อยเวลาไหลไป", q: "acoustic guitar instrumental cafe", yt: "", sp: "" },
+    { kind: "ป็อปอบอุ่นหัวใจ", title: "อินดี้ไทยเบาๆ", desc: "เหมาะกับวันที่อยู่กับตัวเอง", q: "อินดี้ไทย เพลงฟังสบาย", yt: "", sp: "" }
+  ],
+  past: [
+    { kind: "เพลงเก่าฟังสบาย", title: "เพลงไทยสุนทราภรณ์", desc: "เพลงที่พาย้อนวันเก่า ฟังได้ทั้งบ้าน", q: "เพลงสุนทราภรณ์ รวมเพลง", yt: "", sp: "" },
+    { kind: "เพลงเก่าฟังสบาย", title: "เพลงลูกกรุงและเพลงยุค 80", desc: "คัดเพลงที่คุ้นหู เสียงนุ่มลื่น", q: "เพลงลูกกรุง เพลงยุค 80 รวมเพลง", yt: "", sp: "" }
+  ],
+  fresh: [
+    { kind: "ป็อปอบอุ่นหัวใจ", title: "เพลงให้กำลังใจเริ่มต้นใหม่", desc: "เนื้อเพลงบอกว่าไม่เป็นไร ค่อยๆ เริ่มได้", q: "เพลงให้กำลังใจ เริ่มต้นใหม่", yt: "", sp: "" },
+    { kind: "เพลงบรรเลง", title: "ดนตรีสดใสยามเช้า", desc: "จังหวะเบา ฟังตอนจัดโต๊ะเตรียมเริ่มวัน", q: "morning instrumental uplifting calm", yt: "", sp: "" }
+  ]
+};
+/* ===== จบส่วนข้อมูล ===== */
+
+var current = "tired";
+function $(id) { return document.getElementById(id); }
+function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2200); }
+
+/* ขนาดตัวอักษร */
+function setSize(px) {
+  document.documentElement.style.setProperty("--base", px + "px");
+  var bs = document.querySelectorAll(".sbtn");
+  for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-size") === String(px) ? "true" : "false");
+  try { localStorage.setItem("hj-size", String(px)); } catch (e) {}
+}
+document.querySelectorAll(".sbtn").forEach(function (b) { b.addEventListener("click", function () { setSize(b.getAttribute("data-size")); }); });
+try { var sv = localStorage.getItem("hj-size"); if (sv) setSize(sv); } catch (e) {}
+
+/* มู้ด */
+var mk = Object.keys(MOODS);
+$("moods").innerHTML = mk.map(function (k) {
+  return "<button class=\"mood\" type=\"button\" data-k=\"" + k + "\" aria-pressed=\"false\">" +
+    MOODS[k].icon +
+    "<b>" + esc(MOODS[k].label) + "</b>" +
+    "<span>" + esc(MOODS[k].sub) + "</span>" +
+  "</button>";
+}).join("");
+$("moods").addEventListener("click", function (e) {
+  var b = e.target.closest(".mood"); if (!b) return;
+  setMood(b.getAttribute("data-k"), true);
+});
+
+function shareLinks(text) {
+  var msg = "“" + text + "” จากมุมพักใจ";
+  var line = "https://line.me/R/share?text=" + encodeURIComponent(msg + " " + SITE_URL);
+  var fb = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SITE_URL) + "&quote=" + encodeURIComponent(msg);
+  return { msg: msg, line: line, fb: fb };
+}
+
+function renderArticle() {
+  var a = ARTICLES[current];
+  $("article").innerHTML = "<h3>" + esc(a.title) + "</h3>" + a.body.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+}
+
+function renderQuotes() {
+  $("quotes").innerHTML = QUOTES[current].map(function (q, i) {
+    var s = shareLinks(q);
+    return "<div class=\"qcard\"><div class=\"qface\"><p>" + esc(q) + "</p><small>มุมพักใจ</small></div><div class=\"share\">" +
+      "<a class=\"sh primary\" href=\"" + s.line + "\" target=\"_blank\" rel=\"noopener\">ส่ง LINE</a>" +
+      "<a class=\"sh\" href=\"" + s.fb + "\" target=\"_blank\" rel=\"noopener\">Facebook</a>" +
+      "<button class=\"sh\" type=\"button\" data-copy=\"" + i + "\">คัดลอกไป IG Story</button></div></div>";
+  }).join("");
+}
+$("quotes").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-copy]"); if (!b) return;
+  var text = shareLinks(QUOTES[current][+b.getAttribute("data-copy")]).msg;
+  function fallback() {
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("คัดลอกข้อความแล้ว"); } catch (x) { toast("เลือกข้อความแล้วคัดลอกเอง"); }
+    document.body.removeChild(ta);
+  }
+  try { navigator.clipboard.writeText(text).then(function () { toast("คัดลอกข้อความแล้ว"); }, fallback); } catch (err) { fallback(); }
+});
+
+function renderProvinces() {
+  var seen = {}; var opts = ["<option value=\"\">ทุกจังหวัด</option>"];
+  CAFES.forEach(function (c) {
+    if (!seen[c.province]) {
+      seen[c.province] = true;
+      opts.push("<option value=\"" + esc(c.province) + "\">" + esc(c.province) + "</option>");
+    }
+  });
+  var cur = $("prov").value;
+  $("prov").innerHTML = opts.join("");
+  if (seen[cur]) $("prov").value = cur;
+}
+
+function renderCafes() {
+  var pv = $("prov").value;
+  var list = CAFES.filter(function (c) {
+    return c.mood.indexOf(current) !== -1 && (!pv || c.province === pv);
+  });
+  if (!list.length) {
+    $("cafes").innerHTML = "<div class=\"empty\">ยังไม่มีร้านกาแฟในจังหวัดนี้สำหรับมู้ดนี้ ลองเลือก “ทุกจังหวัด” หรือเปลี่ยนมู้ดด้านบน</div>";
+    return;
+  }
+  $("cafes").innerHTML = list.map(function (c) {
+    var mapUrl = c.url || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.name + " " + c.address);
+    var rows = "";
+    if (c.address) rows += "<dt>ที่อยู่</dt><dd>" + esc(c.address) + "</dd>";
+    if (c.highlight) rows += "<dt>จุดเด่น</dt><dd>" + esc(c.highlight) + "</dd>";
+    if (c.photo) rows += "<dt>มุมถ่ายรูป</dt><dd>" + esc(c.photo) + "</dd>";
+    rows += "<dt>เวลาเปิด</dt><dd>" + (c.hours ? esc(c.hours) : "ดูเวลาเปิด-ปิดล่าสุดใน Google Maps") + "</dd>";
+    return "<article class=\"cafe\">" +
+      "<div class=\"chips\"><span class=\"chip\">" + esc(c.province) + "</span>" + (c.zone ? "<span class=\"chip\">" + esc(c.zone) + "</span>" : "") + "</div>" +
+      "<h3>" + esc(c.name) + "</h3>" +
+      "<dl>" + rows + "</dl>" +
+      "<div class=\"share\" style=\"margin-top:auto\"><a class=\"sh primary\" href=\"" + esc(mapUrl) + "\" target=\"_blank\" rel=\"noopener\">เปิดใน Google Maps</a></div>" +
+    "</article>";
+  }).join("");
+}
+$("prov").addEventListener("change", renderCafes);
+
+function renderLists() {
+  $("lists").innerHTML = LISTS[current].map(function (l) {
+    var ytUrl = l.yt || "https://music.youtube.com/search?q=" + encodeURIComponent(l.q);
+    var spUrl = l.sp || "https://open.spotify.com/search/" + encodeURIComponent(l.q);
+    return "<div class=\"list\">" +
+      "<span class=\"kind\">" + esc(l.kind) + "</span>" +
+      "<h3>" + esc(l.title) + "</h3>" +
+      "<p>" + esc(l.desc) + "</p>" +
+      "<div class=\"share\">" +
+        "<a class=\"sh primary\" href=\"" + esc(ytUrl) + "\" target=\"_blank\" rel=\"noopener\">YouTube</a>" +
+        "<a class=\"sh\" href=\"" + esc(spUrl) + "\" target=\"_blank\" rel=\"noopener\">Spotify</a>" +
+      "</div>" +
+    "</div>";
+  }).join("");
+}
+
+function setMood(k, scroll) {
+  if (!MOODS[k]) return;
+  current = k;
+  document.querySelectorAll(".mood").forEach(function (b) {
+    b.setAttribute("aria-pressed", b.getAttribute("data-k") === k ? "true" : "false");
+  });
+  var sh = " " + MOODS[k].short;
+  $("m1").textContent = sh;
+  $("m2").textContent = sh;
+  $("m3").textContent = sh;
+  renderArticle();
+  renderQuotes();
+  renderCafes();
+  renderLists();
+  if (scroll) {
+    $("z1").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+/* เลื่อนหน้าและรางการ์ด */
+document.addEventListener("click", function (e) {
+  var go = e.target.closest("[data-go]");
+  if (go) {
+    var el = $(go.getAttribute("data-go"));
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  var rb = e.target.closest("[data-rail]");
+  if (rb) {
+    var rail = $(rb.getAttribute("data-rail"));
+    var dir = Number(rb.getAttribute("data-dir"));
+    if (rail) rail.scrollBy({ left: dir * 320, behavior: "smooth" });
+  }
+});
+
+/* ปุ่มลอยกลับไปเลือกมู้ด */
+var fab = $("fab");
+fab.addEventListener("click", function () { $("moodsec").scrollIntoView({ behavior: "smooth" }); });
+window.addEventListener("scroll", function () {
+  var rect = $("moodsec").getBoundingClientRect();
+  fab.hidden = rect.bottom > 0;
+}, { passive: true });
+
+/* ระบบฝึกหายใจ 4-2-6 (5 รอบ) */
+var bTimer = null, bRunning = false;
+function stopBreath() {
+  bRunning = false;
+  clearTimeout(bTimer);
+  $("orb").className = "orb";
+  $("blabel").textContent = "พร้อมเมื่อคุณพร้อม";
+  $("bbtn").textContent = "เริ่มหายใจ";
+}
+function runBreath(round) {
+  if (!bRunning) return;
+  if (round > 5) {
+    stopBreath();
+    $("blabel").textContent = "ครบ 5 รอบแล้ว ใจเบาขึ้นไหม";
+    return;
+  }
+  $("orb").className = "orb in";
+  $("blabel").textContent = "รอบที่ " + round + "/5 · หายใจเข้าช้าๆ...";
+  bTimer = setTimeout(function () {
+    if (!bRunning) return;
+    $("orb").className = "orb hold";
+    $("blabel").textContent = "รอบที่ " + round + "/5 · กลั้นไว้สักครู่...";
+    bTimer = setTimeout(function () {
+      if (!bRunning) return;
+      $("orb").className = "orb out";
+      $("blabel").textContent = "รอบที่ " + round + "/5 · ผ่อนลมหายใจออกยาวๆ...";
+      bTimer = setTimeout(function () {
+        runBreath(round + 1);
+      }, 6000);
+    }, 2000);
+  }, 4000);
+}
+$("bbtn").addEventListener("click", function () {
+  if (bRunning) {
+    stopBreath();
+  } else {
+    bRunning = true;
+    $("bbtn").textContent = "หยุด";
+    runBreath(1);
+  }
+});
+
+/* เริ่มต้นหน้าเว็บ */
+renderProvinces();
+setMood("tired", false);
+</script>
+</body>
+</html>
