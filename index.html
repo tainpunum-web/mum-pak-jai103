@@ -3,59 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="มุมพักใจ — เลือกมู้ดของวันนี้ แล้วเราจะเลือกบทความสั้นๆ คำคม ร้านกาแฟ และเพลงที่เข้ากับวันนี้ให้">
 <title>มุมพักใจ</title>
+<meta name="description" content="เลือกมู้ดของวันนี้ แล้วพบกับบทความสั้นๆ การ์ดคำคม ฝึกหายใจ พิกัดร้านกาแฟ และเพลย์ลิสต์ที่เข้ากับจังหวะชีวิตของคุณ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="มุมพักใจ — สำหรับทุกวัย ทุกจังหวะชีวิต">
+<meta property="og:description" content="เลือกมู้ดของวันนี้ แล้วพบกับบทความสั้นๆ การ์ดคำคม ฝึกหายใจ พิกัดร้านกาแฟ และเพลย์ลิสต์ที่เข้ากับจังหวะชีวิตของคุณ">
+<meta property="og:url" content="https://tainpunum-web.github.io/mum-pak-jai103/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Niramit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: sticky slim nav, one big green hero band, then wide sections. Moods are large colour tiles; quotes, cafes and playlists sit in sideways rails; the breathing exercise is a dark full-width band. */
 :root {
-  --color-1: #55C964;
-  --bg: #e6f5ea;
-  --surface: #f7fcf8;
+  --color-1: #50C878;
+  --bg: #f3fcf5;
+  --surface: #ffffff;
   --fg: #142a1c;
   --muted: #47604f;
-  --line: #bfe0c7;
-  --accent: #cfa883;
+  --line: #cfeed6;
+  --accent: #C19A6B;
   --accent-ink: #2a1b10;
-  --accent-text: #85563a;
+  --accent-text: #006400;
   --sage: var(--color-1);
-  --sage-soft: #c3ecc9;
-  --c1: #1e4d33; --c1i: #f2fff5;
-  --c2: #c3ecc9; --c2i: #17301e;
-  --c3: #e3c9a8; --c3i: #3a2615;
-  --c4: #55c964; --c4i: #10261a;
+  --sage-soft: #d9f5df;
+  --c1: #355E3B; --c1i: #f4fff6;
+  --c2: #d9f5df; --c2i: #17301e;
+  --c3: #C4A484; --c3i: #2a1b10;
+  --c4: #50C878; --c4i: #10261a;
   --hero-bg: var(--color-1);
-  --hero-ink: #10261a;
+  --hero-ink: #0b2a14;
   --steam: #f4fff6;
   --saucer: #f4fff6;
-  --dark-band: #14301f;
-  --dark-ink: #eaf8ee;
-  --font-display: "Prompt", "Noto Sans Thai", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dark-band: #355E3B;
+  --dark-ink: #f4fff6;
+  --font-display: "Mali", "Noto Sans Thai", system-ui, sans-serif;
+  --font-body: "Niramit", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
   --base: 18px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f1d14; --surface: #162a1d; --fg: #e4f3e8; --muted: #a3bfab; --line: #2a4a33;
-    --accent: #d9b28d; --accent-ink: #1a1410; --accent-text: #d9b28d; --sage-soft: #1f4a2c;
-    --c1: #1f4a2c; --c1i: #eaf8ee; --c2: #2b4d36; --c2i: #e4f3e8; --c3: #6a5038; --c3i: #fbefe0; --c4: #55c964; --c4i: #10261a;
-    --hero-bg: #1f4a2c; --hero-ink: #eaf8ee; --steam: #55c964; --saucer: #2b4d36;
-    --dark-band: #0a150e; --dark-ink: #e4f3e8;
+    --accent: #C19A6B; --accent-ink: #1a1410; --accent-text: #C4A484; --sage-soft: #1f4a2c;
+    --c1: #355E3B; --c1i: #eaf8ee; --c2: #2b4d36; --c2i: #e4f3e8; --c3: #8a6c4a; --c3i: #fbefe0; --c4: #50C878; --c4i: #10261a;
+    --hero-bg: #355E3B; --hero-ink: #eaf8ee; --steam: #50C878; --saucer: #2b4d36;
+    --dark-band: #1c3322; --dark-ink: #e4f3e8;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f1d14; --surface: #162a1d; --fg: #e4f3e8; --muted: #a3bfab; --line: #2a4a33;
-  --accent: #d9b28d; --accent-ink: #1a1410; --accent-text: #d9b28d; --sage-soft: #1f4a2c;
-  --c1: #1f4a2c; --c1i: #eaf8ee; --c2: #2b4d36; --c2i: #e4f3e8; --c3: #6a5038; --c3i: #fbefe0; --c4: #55c964; --c4i: #10261a;
-  --hero-bg: #1f4a2c; --hero-ink: #eaf8ee; --steam: #55c964; --saucer: #2b4d36;
-  --dark-band: #0a150e; --dark-ink: #e4f3e8;
+  --accent: #C19A6B; --accent-ink: #1a1410; --accent-text: #C4A484; --sage-soft: #1f4a2c;
+  --c1: #355E3B; --c1i: #eaf8ee; --c2: #2b4d36; --c2i: #e4f3e8; --c3: #8a6c4a; --c3i: #fbefe0; --c4: #50C878; --c4i: #10261a;
+  --hero-bg: #355E3B; --hero-ink: #eaf8ee; --steam: #50C878; --saucer: #2b4d36;
+  --dark-band: #1c3322; --dark-ink: #e4f3e8;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--base); line-height: 1.8; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
 .in { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -73,9 +76,10 @@ a { color: var(--accent-text); }
 .links { display: flex; gap: 4px; }
 .links button { font: inherit; font-weight: 500; font-size: 0.9em; background: none; border: 0; color: var(--fg); padding: 8px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; }
 .links button:hover { background: var(--sage-soft); }
-.size { display: flex; align-items: center; gap: 6px; }
+.size { display: flex; align-items: center; gap: 6px; flex: none; }
 .size span { font-size: 0.75em; color: var(--muted); margin-right: 4px; }
-.sbtn { font: inherit; min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.sbtn { font: inherit; font-weight: 600; min-width: 48px; min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.sbtn:active { transform: scale(0.94); }
 .sbtn[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
 /* hero */
@@ -107,8 +111,7 @@ a { color: var(--accent-text); }
 
 /* mood tiles */
 .moods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.mood { position: relative; font: inherit; text-align: left; border: 0; border-radius: 24px; padding: 20px; min-height: 280px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; background: var(--cx); color: var(--cxi); transition: transform 0.2s ease; }
-.mood:hover { transform: translateY(-2px); }
+.mood { position: relative; font: inherit; text-align: left; border: 0; border-radius: 24px; padding: 20px; min-height: 280px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; background: var(--cx); color: var(--cxi); }
 .mood[data-k="tired"] { --cx: var(--c1); --cxi: var(--c1i); }
 .mood[data-k="chill"] { --cx: var(--c2); --cxi: var(--c2i); }
 .mood[data-k="past"] { --cx: var(--c3); --cxi: var(--c3i); }
@@ -140,7 +143,7 @@ a { color: var(--accent-text); }
 /* cafes */
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
 .filters label { font-size: 0.85em; color: var(--muted); }
-.sel { font: inherit; font-size: 0.9em; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--fg); background: var(--surface); color: var(--fg); cursor: pointer; }
+.sel { font: inherit; font-size: 0.9em; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--fg); background: var(--surface); color: var(--fg); }
 .cafe { background: var(--surface); border-radius: 24px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 14px; }
 .cafe::before { content: ""; aspect-ratio: 16 / 10; border-radius: 14px; background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.28), transparent 55%), var(--c1); }
 .cafe:nth-child(4n+2)::before { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.28), transparent 55%), var(--c3); }
@@ -148,6 +151,8 @@ a { color: var(--accent-text); }
 .cafe:nth-child(4n+4)::before { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.28), transparent 55%), var(--c2); }
 .cafe > * { margin-left: 8px; margin-right: 8px; }
 .cafe h3 { font-size: 1.2em; overflow-wrap: anywhere; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+.tag { font-size: 0.74em; font-weight: 600; padding: 3px 12px; border-radius: 999px; background: var(--color-1); color: #0b2a14; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font-size: 0.72em; font-weight: 500; padding: 2px 12px; border-radius: 999px; background: var(--sage-soft); }
 .cafe dl { margin-top: 0; margin-bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 0.85em; }
@@ -170,14 +175,42 @@ a { color: var(--accent-text); }
 .list:nth-child(4n+4) .sh.primary { background: var(--c4i); color: var(--c4); border-color: var(--c4i); }
 
 .vinyl { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; background: var(--surface); border-radius: 28px; padding: clamp(20px, 4vw, 40px); margin-bottom: 28px; }
-.turntable { width: 100%; max-width: 280px; height: auto; justify-self: center; }
-.disc { transform-origin: 108px 90px; animation: spin 7s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
 .vinyl-text { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-width: 0; }
 .vinyl-text h3 { font-size: clamp(1.4em, 3.5vw, 2em); }
 .vinyl-text p { color: var(--muted); max-width: 46ch; font-size: 0.95em; }
-@media (max-width: 700px) { .vinyl { grid-template-columns: minmax(0, 1fr); } .turntable { max-width: 220px; } }
-@media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
+/* 3D turntable: a CSS 3D scene (box, platter, spinning record, tonearm), tilted like a table-top view */
+.tt3d { width: 100%; max-width: 300px; aspect-ratio: 300 / 210; position: relative; perspective: 1100px; justify-self: center; --k: 0.92; }
+.tt-scene { position: absolute; left: 50%; top: 54%; width: 0; height: 0; transform-style: preserve-3d; transform: scale(var(--k)) rotateX(58deg) rotateZ(-32deg); animation: sway 12s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: scale(var(--k)) rotateX(58deg) rotateZ(-37deg); } 50% { transform: scale(var(--k)) rotateX(58deg) rotateZ(-25deg); } }
+.tt-box { position: absolute; left: -110px; top: -85px; width: 220px; height: 170px; transform-style: preserve-3d; }
+.tt-box > * { position: absolute; }
+.tt-shadow { left: -14px; top: -2px; width: 252px; height: 200px; border-radius: 22px; background: rgba(0, 0, 0, 0.3); filter: blur(14px); transform: translateZ(-1px); }
+.tt-top { left: 0; top: 0; width: 220px; height: 170px; transform: translateZ(28px); background: linear-gradient(155deg, rgba(255,255,255,0.38), rgba(255,255,255,0) 45%), var(--c3); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.08); }
+.tt-front { left: 0; top: 156px; width: 220px; height: 28px; transform: translateZ(14px) rotateX(90deg); background: var(--c3); filter: brightness(0.78); }
+.tt-left { left: -85px; top: 71px; width: 170px; height: 28px; transform: translateZ(14px) rotateX(90deg) rotateY(90deg); background: var(--c3); filter: brightness(0.6); }
+.tt-box .pl, .tt-box .pv { border-radius: 50%; transform: translateZ(var(--z)); }
+.tt-box .pl { left: 30px; top: 20px; width: 140px; height: 140px; background: radial-gradient(circle at 35% 30%, #dfe6e2, #8a968f 70%); }
+.tt-box .pl.edge { background: #6c7871; }
+.tt-box .pv { left: 175px; top: 15px; width: 30px; height: 30px; background: radial-gradient(circle at 35% 30%, #eef2f0, #8a968f 75%); }
+.tt-rec { left: 35px; top: 25px; width: 130px; height: 130px; transform-style: preserve-3d; animation: spin3d 6s linear infinite; }
+@keyframes spin3d { to { transform: rotateZ(360deg); } }
+.tt-rec i { position: absolute; inset: 0; border-radius: 50%; transform: translateZ(var(--z)); background: #0a0f0c; }
+.tt-rec i.groove { background: conic-gradient(from 0deg, rgba(255,255,255,0) 0 18%, rgba(255,255,255,0.16) 25%, rgba(255,255,255,0) 32% 68%, rgba(255,255,255,0.16) 75%, rgba(255,255,255,0) 82%), repeating-radial-gradient(circle at center, #131b16 0 2px, #1d2922 2px 3px); }
+.tt-rec i.label { inset: 43px; background: conic-gradient(var(--accent) 0 72%, #8a5a3c 72% 100%); }
+.tt-rec i.hole { inset: 62px; background: #0a0f0c; }
+.tt-arm { left: 190px; top: 27.5px; width: 104px; height: 5px; border-radius: 3px; transform-origin: 0 50%; transform: translateZ(42px) rotateZ(136deg); background: linear-gradient(#f4f7f5, #a3afa8); }
+.tt-arm::before { content: ""; position: absolute; left: -20px; top: -3px; width: 16px; height: 11px; border-radius: 3px; background: #222c26; }
+.tt-arm::after { content: ""; position: absolute; right: -4px; top: -3px; width: 16px; height: 11px; border-radius: 2px; background: #222c26; }
+@media (max-width: 700px) { .vinyl { grid-template-columns: minmax(0, 1fr); } .tt3d { max-width: 250px; --k: 0.76; } }
+@media (prefers-reduced-motion: reduce) { .tt-scene, .tt-rec { animation: none; } }
+
+/* IG story sheet */
+.sheet { position: fixed; inset: 0; z-index: 40; background: rgba(8, 18, 12, 0.78); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+.sheet[hidden], .sh[hidden] { display: none; }
+.sheet-in { background: var(--surface); color: var(--fg); border-radius: 28px; padding: 20px; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; max-height: 100%; overflow-y: auto; }
+.sheet-in h3 { font-size: 1.25em; }
+.sheet-in img { width: 100%; max-width: 300px; align-self: center; aspect-ratio: 9 / 16; border-radius: 18px; background: var(--sage-soft); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25); }
+.sheet-in .hint { margin-top: 0; }
 
 /* breathing band */
 .band-dark { background: var(--dark-band); color: var(--dark-ink); }
@@ -186,17 +219,18 @@ a { color: var(--accent-text); }
 .band-dark .sec-head p { color: inherit; opacity: 0.8; }
 .band-dark .btn { background: var(--color-1); color: #10261a; }
 .breath { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-.orb-wrap { width: 220px; height: 220px; display: grid; place-items: center; }
+.orb-wrap { width: 220px; height: 220px; display: grid; place-items: center; position: relative; }
+.bcount { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 2.2em; color: #10261a; pointer-events: none; }
+.band-dark .btn, .btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; min-height: 52px; min-width: 150px; }
 .orb { width: 120px; height: 120px; border-radius: 50%; background: var(--color-1); transition: transform 4s ease-in-out; }
-.orb.in { transform: scale(1.7); } .orb.hold { transform: scale(1.7); transition-duration: 0.3s; } .orb.out { transform: scale(1); transition-duration: 6s; }
+.orb.inh { transform: scale(1.7); } .orb.hold { transform: scale(1.7); transition-duration: 0.3s; } .orb.out { transform: scale(1); transition-duration: 6s; }
 .blabel { font-family: var(--font-display); font-weight: 600; font-size: 1.2em; min-height: 2em; }
 
-.example-note { font-size: 0.85em; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; padding: 14px 18px; margin-bottom: clamp(32px, 6vw, 56px); }
 footer.band-dark .in { display: flex; flex-direction: column; gap: 10px; padding-block: 48px; }
 footer .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6em, 5vw, 2.6em); line-height: 1.3; }
 footer p { opacity: 0.8; font-size: 0.9em; }
-footer a { color: var(--color-1); }
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 20px; border-radius: 999px; font-size: 0.85em; z-index: 30; }
+footer a { color: #f4fff6; text-decoration: underline; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 20px; border-radius: 999px; font-size: 0.85em; z-index: 50; }
 .fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 15; font: inherit; font-size: 0.8em; font-weight: 500; min-height: 44px; padding: 8px 20px; border-radius: 999px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
 
 @media (max-width: 900px) {
@@ -215,12 +249,13 @@ footer a { color: var(--color-1); }
   .mood b { font-size: 1.05em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .steam { animation: none; opacity: 0.8; }
   .orb { transition: none !important; }
 }
 [hidden] { display: none !important; }
 img { max-width: 100%; }
+.player { margin-top: 14px; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 18px; background: #0b2a14; }
+.sh.ghost { background: transparent; color: inherit; margin-left: 8px; cursor: pointer; font-family: inherit; }
 </style>
 </head>
 <body>
@@ -235,9 +270,9 @@ img { max-width: 100%; }
     </nav>
     <div class="size" role="group" aria-label="ขนาดตัวอักษร">
       <span>ขนาดตัวอักษร</span>
-      <button class="sbtn" type="button" data-size="18" aria-pressed="true">ก</button>
-      <button class="sbtn" type="button" data-size="21" aria-pressed="false" style="font-size:1.2em">ก</button>
-      <button class="sbtn" type="button" data-size="24" aria-pressed="false" style="font-size:1.4em">ก</button>
+      <button class="sbtn" type="button" data-size="18" aria-pressed="true" aria-label="ตัวอักษรเล็ก">ก-</button>
+      <button class="sbtn" type="button" data-size="21" aria-pressed="false" aria-label="ตัวอักษรกลาง">ก</button>
+      <button class="sbtn" type="button" data-size="24" aria-pressed="false" aria-label="ตัวอักษรใหญ่">ก+</button>
     </div>
   </div>
 </header>
@@ -275,7 +310,7 @@ img { max-width: 100%; }
     </div>
   </div>
   <div class="rail" id="quotes" tabindex="0" role="region" aria-label="การ์ดคำคม เลื่อนซ้ายขวาได้"></div>
-  <p class="hint">Facebook และ LINE เปิดหน้าส่งต่อในแท็บใหม่ ส่วน IG Story เปิดจากหน้าเว็บไม่ได้ ให้กดคัดลอกข้อความ หรือแคปหน้าจอการ์ดแล้วอัปโหลดในแอป</p>
+  <p class="hint">Facebook และ LINE เปิดหน้าส่งต่อในแท็บใหม่ ส่วน IG Story กด “ทำการ์ด IG Story” เพื่อได้รูปขนาดสตอรี่ แล้วนำไปโพสต์ในแอป Instagram</p>
 </section>
 
 <section class="band-dark" id="breath" aria-labelledby="bh">
@@ -286,7 +321,7 @@ img { max-width: 100%; }
       </div>
     </div>
     <div class="breath">
-      <div class="orb-wrap"><div class="orb" id="orb" aria-hidden="true"></div></div>
+      <div class="orb-wrap"><div class="orb" id="orb" aria-hidden="true"></div><div class="bcount" id="bcount" aria-hidden="true"></div></div>
       <div class="blabel" id="blabel" aria-live="polite">พร้อมเมื่อคุณพร้อม</div>
       <button class="btn" id="bbtn" type="button">เริ่มหายใจ</button>
     </div>
@@ -317,34 +352,32 @@ img { max-width: 100%; }
     </div>
   </div>
   <div class="vinyl">
-    <svg class="turntable" viewBox="0 0 240 170" aria-hidden="true">
-      <rect x="8" y="14" width="224" height="148" rx="14" fill="var(--c3)"/>
-      <g class="disc">
-        <circle cx="108" cy="90" r="62" fill="#101713"/>
-        <circle cx="108" cy="90" r="52" fill="none" stroke="#2a3a30" stroke-width="1.5"/>
-        <circle cx="108" cy="90" r="43" fill="none" stroke="#2a3a30" stroke-width="1.5"/>
-        <circle cx="108" cy="90" r="34" fill="none" stroke="#2a3a30" stroke-width="1.5"/>
-        <path d="M108 90 L108 28 A62 62 0 0 1 152 46 Z" fill="#ffffff" opacity="0.09"/>
-        <circle cx="108" cy="90" r="21" fill="var(--accent)"/>
-        <circle cx="108" cy="90" r="3.5" fill="#101713"/>
-      </g>
-      <circle cx="206" cy="40" r="10" fill="#f7fcf8"/>
-      <path d="M206 40 L158 104" stroke="#f7fcf8" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <rect x="146" y="98" width="18" height="10" rx="3" fill="#f7fcf8" transform="rotate(-53 155 103)"/>
-    </svg>
+    <div class="tt3d" aria-hidden="true">
+      <div class="tt-scene"><div class="tt-box">
+        <div class="tt-shadow"></div>
+        <div class="tt-left"></div>
+        <div class="tt-front"></div>
+        <div class="tt-top"></div>
+        <div class="pl edge" style="--z:29px"></div><div class="pl edge" style="--z:31px"></div><div class="pl" style="--z:33px"></div>
+        <div class="tt-rec">
+          <i style="--z:34px"></i><i style="--z:35px"></i><i style="--z:36px"></i>
+          <i class="groove" style="--z:37px"></i><i class="label" style="--z:38px"></i><i class="hole" style="--z:39px"></i>
+        </div>
+        <div class="pv" style="--z:30px"></div><div class="pv" style="--z:34px"></div><div class="pv" style="--z:38px"></div>
+        <div class="tt-arm"></div>
+      </div></div>
+    </div>
     <div class="vinyl-text">
       <p class="eyebrow">เปิดฟังได้เลย</p>
       <h3>เพลย์ลิสต์ที่เจ้าของเว็บเลือก</h3>
       <p>เปิดจาก YouTube Music แล้วฟังไปด้วยตอนอ่านหรือนั่งจิบกาแฟ เหมาะกับทุกมู้ด</p>
-      <a class="sh primary" href="https://music.youtube.com/playlist?list=PLOrXV4s8nl_EFoqdwEp7Q5Q2I5yW6z-zw" target="_blank" rel="noopener">เปิดเพลย์ลิสต์ใน YouTube Music</a>
+      <a class="sh primary" href="https://music.youtube.com/playlist?list=PLOrXV4s8nl_EFoqdwEp7Q5Q2I5yW6z-zw" target="_blank" rel="noopener">▶ กดเล่นเพลย์ลิสต์ใน YouTube Music</a>
+      <button class="sh ghost" type="button" id="playHere" aria-expanded="false">ฟังในหน้านี้</button>
+      <div id="playBox"></div>
     </div>
   </div>
   <div class="rail" id="lists" tabindex="0" role="region" aria-label="เพลย์ลิสต์ เลื่อนซ้ายขวาได้"></div>
 </section>
-
-<div class="in">
-  <div class="example-note">ร้านกาแฟ 5 ร้านแรกเป็นร้านที่เจ้าของเว็บแนะนำ จุดเด่นและมุมถ่ายรูปจะเติมภายหลัง ส่วนเพลย์ลิสต์ในหน้านี้ยังเป็นตัวอย่าง</div>
-</div>
 
 <footer class="band-dark">
   <div class="in">
@@ -353,38 +386,31 @@ img { max-width: 100%; }
   </div>
 </footer>
 
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="sheet-in">
+    <h3 id="sheetT">การ์ดสำหรับ IG Story</h3>
+    <img id="storyImg" alt="การ์ดคำคมขนาดสตอรี่">
+    <p class="hint" id="storyHint"></p>
+    <div class="share">
+      <button class="sh primary" type="button" id="storyShare" hidden>แชร์ไป IG Story</button>
+      <button class="sh" type="button" id="storyCopyImg">คัดลอกรูป</button>
+      <button class="sh" type="button" id="storyCopyTxt">คัดลอกข้อความ</button>
+      <button class="sh" type="button" id="storyClose">ปิด</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" hidden></div>
 <button class="fab" id="fab" type="button" hidden>เปลี่ยนมู้ด ↑</button>
 
 <script>
 /* ===== ข้อมูล แก้ตรงนี้ ===== */
-var SITE_URL = window.location.href;
+var SITE_URL = "https://tainpunum-web.github.io/mum-pak-jai103/";
 
 var MOODS = {
-  tired: {
-    label: "วันเหนื่อยล้าจากการทำงาน",
-    sub: "อยากวางทุกอย่างลงสักครู่",
-    short: "วันที่เหนื่อยจากงาน",
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
-  },
-  chill: {
-    label: "วันสบายๆ อยากอยู่กับตัวเอง",
-    sub: "ไม่ต้องคุยกับใคร ไม่ต้องรีบไปไหน",
-    short: "วันสบายๆ อยู่กับตัวเอง",
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>'
-  },
-  past: {
-    label: "คิดถึงวันวาน",
-    sub: "สำหรับผู้ใหญ่และวัยเก๋า ที่มีเรื่องราวให้ย้อนนึก",
-    short: "วันที่คิดถึงวันวาน",
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
-  },
-  fresh: {
-    label: "ต้องการกำลังใจเริ่มต้นใหม่",
-    sub: "อยากเริ่มอีกครั้ง แต่ยังไม่แน่ใจ",
-    short: "วันที่อยากเริ่มใหม่",
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
-  }
+  tired: { label: "วันเหนื่อยล้าจากการทำงาน", sub: "อยากวางทุกอย่างลงสักครู่", short: "วันที่เหนื่อยจากงาน" },
+  chill: { label: "วันสบายๆ อยากอยู่กับตัวเอง", sub: "ไม่ต้องคุยกับใคร ไม่ต้องรีบไปไหน", short: "วันสบายๆ อยู่กับตัวเอง" },
+  past:  { label: "คิดถึงวันวาน", sub: "สำหรับผู้ใหญ่และวัยเก๋า ที่มีเรื่องราวให้ย้อนนึก", short: "วันที่คิดถึงวันวาน" },
+  fresh: { label: "ต้องการกำลังใจเริ่มต้นใหม่", sub: "อยากเริ่มอีกครั้ง แต่ยังไม่แน่ใจ", short: "วันที่อยากเริ่มใหม่" }
 };
 
 var ARTICLES = {
@@ -413,17 +439,15 @@ var QUOTES = {
   fresh: ["ก้าวเล็กๆ ก็ยังนับว่าเป็นการเดินทาง", "ไม่ต้องพร้อมที่สุด ขอแค่กล้าเริ่ม", "วันพรุ่งนี้ยังว่างเปล่า รอให้คุณเขียนลงไป"]
 };
 
-/* mood: ใส่ได้หลายมู้ด highlight จุดเด่น photo มุมถ่ายรูป hours เวลาเปิด-ปิด url ลิงก์ Google Maps (ถ้าเว้นว่างจะค้นหาจากชื่อ) */
 var ALL = ["tired", "chill", "past", "fresh"];
 var CAFES = [
-  { name: "กาแฟอารมณ์ดี-มีสุข", province: "กาฬสินธุ์", zone: "ถ.ประดิษฐ์", address: "24/4 ถนนประดิษฐ์ เทศบาลเมืองกาฬสินธุ์ อ.เมืองกาฬสินธุ์ 46000", mood: ALL, highlight: "", photo: "", hours: "", url: "https://maps.app.goo.gl/dDveiTLeaBE91yde7" },
-  { name: "Gra drip - Bar drip Coffee", province: "กาฬสินธุ์", zone: "ถ.โสมพะมิตร", address: "288 ถนนโสมพะมิตร เทศบาลเมืองกาฬสินธุ์ อ.เมืองกาฬสินธุ์ 46000", mood: ALL, highlight: "", photo: "", hours: "", url: "https://maps.app.goo.gl/cGcNuY5gGieQ9eU19" },
-  { name: "B-HOUSE (บีเฮ้าส์ มัทฉะ)", province: "กาฬสินธุ์", zone: "ถ.สุจินดา", address: "65 4 ถนนสุจินดา เทศบาลเมืองกาฬสินธุ์ อ.เมืองกาฬสินธุ์ 46000", mood: ALL, highlight: "", photo: "", hours: "", url: "https://maps.app.goo.gl/U7QvWgDtW9vpFzZs6" },
-  { name: "Grace Espresso Bar", province: "ปทุมธานี", zone: "คลองหลวง", address: "อาคารสิริวิทยลักษณ์ 99 หมู่18 ต.คลองหนึ่ง อ.คลองหลวง ปทุมธานี 12120", mood: ALL, highlight: "", photo: "", hours: "", url: "" },
-  { name: "Garden Cafe'", province: "ขอนแก่น", zone: "กลางเมือง", address: "46 3 ถนนกลางเมือง ต.ในเมือง อ.เมืองขอนแก่น ขอนแก่น 40000", mood: ALL, highlight: "", photo: "", hours: "", url: "" }
+  { name: "กาแฟอารมณ์ดี-มีสุข", province: "กาฬสินธุ์", zone: "ถ.ประดิษฐ์", address: "24/4 ถนนประดิษฐ์ เทศบาลเมืองกาฬสินธุ์ อ.เมืองกาฬสินธุ์ 46000", mood: ALL, highlight: "ร้านกาแฟ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery", tags: ["กาแฟ", "สบายๆ", "มีที่นั่ง", "Delivery"], photo: "", hours: "ส่วนใหญ่ 09:00–17:00 (เช็กวันหยุดใน Google Maps)", url: "https://maps.app.goo.gl/dDveiTLeaBE91yde7" },
+  { name: "Gra drip - Bar drip Coffee", province: "กาฬสินธุ์", zone: "ถ.โสมพะมิตร", address: "288 ถนนโสมพะมิตร เทศบาลเมืองกาฬสินธุ์ อ.เมืองกาฬสินธุ์ 46000", mood: ALL, highlight: "ร้านดริปกาแฟ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery", tags: ["ดริปกาแฟ", "สบายๆ", "มีที่นั่ง", "Delivery"], photo: "", hours: "ส่วนใหญ่ 09:00–17:00 (เช็กวันหยุดใน Google Maps)", url: "https://maps.app.goo.gl/cGcNuY5gGieQ9eU19" },
+  { name: "B-HOUSE (บีเฮ้าส์ มัทฉะ)", province: "กาฬสินธุ์", zone: "ถ.สุจินดา", address: "65 4 ถนนสุจินดา เทศบาลเมืองกาฬสินธุ์ อ.เมืองกาฬสินธุ์ 46000", mood: ALL, highlight: "ร้านมัทฉะ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery", tags: ["มัทฉะ", "สบายๆ", "มีที่นั่ง", "Delivery"], photo: "", hours: "ส่วนใหญ่ 09:00–17:00 (เช็กวันหยุดใน Google Maps)", url: "https://maps.app.goo.gl/U7QvWgDtW9vpFzZs6" },
+  { name: "Grace Espresso Bar", province: "ปทุมธานี", zone: "คลองหลวง", address: "อาคารสิริวิทยลักษณ์ 99 หมู่18 ต.คลองหนึ่ง อ.คลองหลวง ปทุมธานี 12120", mood: ALL, highlight: "ร้านเอสเปรสโซ่ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery", tags: ["เอสเปรสโซ่", "สบายๆ", "มีที่นั่ง", "Delivery"], photo: "", hours: "ส่วนใหญ่ 09:00–17:00 (เช็กวันหยุดใน Google Maps)", url: "" },
+  { name: "Garden Cafe'", province: "ขอนแก่น", zone: "กลางเมือง", address: "46 3 ถนนกลางเมือง ต.ในเมือง อ.เมืองขอนแก่น ขอนแก่น 40000", mood: ALL, highlight: "คาเฟ่ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery", tags: ["บรรยากาศสวน", "สบายๆ", "มีที่นั่ง", "Delivery"], photo: "", hours: "ส่วนใหญ่ 09:00–17:00 (เช็กวันหยุดใน Google Maps)", url: "" }
 ];
 
-/* kind ประเภท title ชื่อ desc คำอธิบาย yt / sp ลิงก์เพลย์ลิสต์จริง (ถ้าเว้นว่างจะค้นหาตามคำค้น q) */
 var LISTS = {
   tired: [
     { kind: "เพลงบรรเลง", title: "เปียโนผ่อนคลายหลังเลิกงาน", desc: "เสียงเปียโนช้าๆ ให้ไหล่ลดลง", q: "relaxing piano after work", yt: "", sp: "" },
@@ -449,7 +473,6 @@ function $(id) { return document.getElementById(id); }
 function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
 function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2200); }
 
-/* ขนาดตัวอักษร */
 function setSize(px) {
   document.documentElement.style.setProperty("--base", px + "px");
   var bs = document.querySelectorAll(".sbtn");
@@ -459,14 +482,9 @@ function setSize(px) {
 document.querySelectorAll(".sbtn").forEach(function (b) { b.addEventListener("click", function () { setSize(b.getAttribute("data-size")); }); });
 try { var sv = localStorage.getItem("hj-size"); if (sv) setSize(sv); } catch (e) {}
 
-/* มู้ด */
 var mk = Object.keys(MOODS);
 $("moods").innerHTML = mk.map(function (k) {
-  return "<button class=\"mood\" type=\"button\" data-k=\"" + k + "\" aria-pressed=\"false\">" +
-    MOODS[k].icon +
-    "<b>" + esc(MOODS[k].label) + "</b>" +
-    "<span>" + esc(MOODS[k].sub) + "</span>" +
-  "</button>";
+  return "<button class=\"mood\" type=\"button\" data-k=\"" + k + "\" aria-pressed=\"false\"><b>" + esc(MOODS[k].label) + "</b><span>" + esc(MOODS[k].sub) + "</span></button>";
 }).join("");
 $("moods").addEventListener("click", function (e) {
   var b = e.target.closest(".mood"); if (!b) return;
@@ -484,170 +502,269 @@ function renderArticle() {
   var a = ARTICLES[current];
   $("article").innerHTML = "<h3>" + esc(a.title) + "</h3>" + a.body.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
 }
-
 function renderQuotes() {
   $("quotes").innerHTML = QUOTES[current].map(function (q, i) {
     var s = shareLinks(q);
     return "<div class=\"qcard\"><div class=\"qface\"><p>" + esc(q) + "</p><small>มุมพักใจ</small></div><div class=\"share\">" +
       "<a class=\"sh primary\" href=\"" + s.line + "\" target=\"_blank\" rel=\"noopener\">ส่ง LINE</a>" +
       "<a class=\"sh\" href=\"" + s.fb + "\" target=\"_blank\" rel=\"noopener\">Facebook</a>" +
-      "<button class=\"sh\" type=\"button\" data-copy=\"" + i + "\">คัดลอกไป IG Story</button></div></div>";
+      "<button class=\"sh\" type=\"button\" data-story=\"" + i + "\">ทำการ์ด IG Story</button></div></div>";
   }).join("");
 }
-$("quotes").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-copy]"); if (!b) return;
-  var text = shareLinks(QUOTES[current][+b.getAttribute("data-copy")]).msg;
-  function fallback() {
-    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); toast("คัดลอกข้อความแล้ว"); } catch (x) { toast("เลือกข้อความแล้วคัดลอกเอง"); }
-    document.body.removeChild(ta);
-  }
-  try { navigator.clipboard.writeText(text).then(function () { toast("คัดลอกข้อความแล้ว"); }, fallback); } catch (err) { fallback(); }
-});
 
 function renderProvinces() {
   var seen = {}; var opts = ["<option value=\"\">ทุกจังหวัด</option>"];
-  CAFES.forEach(function (c) {
-    if (!seen[c.province]) {
-      seen[c.province] = true;
-      opts.push("<option value=\"" + esc(c.province) + "\">" + esc(c.province) + "</option>");
-    }
-  });
-  var cur = $("prov").value;
+  CAFES.forEach(function (c) { if (!seen[c.province]) { seen[c.province] = 1; opts.push("<option>" + esc(c.province) + "</option>"); } });
   $("prov").innerHTML = opts.join("");
-  if (seen[cur]) $("prov").value = cur;
 }
-
+function mapsUrl(c) { return c.url || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.name + " " + (c.address || c.province)); }
 function renderCafes() {
-  var pv = $("prov").value;
-  var list = CAFES.filter(function (c) {
-    return c.mood.indexOf(current) !== -1 && (!pv || c.province === pv);
-  });
-  if (!list.length) {
-    $("cafes").innerHTML = "<div class=\"empty\">ยังไม่มีร้านกาแฟในจังหวัดนี้สำหรับมู้ดนี้ ลองเลือก “ทุกจังหวัด” หรือเปลี่ยนมู้ดด้านบน</div>";
-    return;
-  }
+  var p = $("prov").value;
+  var list = CAFES.filter(function (c) { return c.mood.indexOf(current) > -1 && (!p || c.province === p); });
+  if (!list.length) { $("cafes").innerHTML = "<div class=\"empty\">ยังไม่มีร้านในจังหวัดนี้สำหรับมู้ดนี้ ลองเลือก “ทุกจังหวัด”</div>"; return; }
   $("cafes").innerHTML = list.map(function (c) {
-    var mapUrl = c.url || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.name + " " + c.address);
-    var rows = "";
-    if (c.address) rows += "<dt>ที่อยู่</dt><dd>" + esc(c.address) + "</dd>";
-    if (c.highlight) rows += "<dt>จุดเด่น</dt><dd>" + esc(c.highlight) + "</dd>";
-    if (c.photo) rows += "<dt>มุมถ่ายรูป</dt><dd>" + esc(c.photo) + "</dd>";
-    rows += "<dt>เวลาเปิด</dt><dd>" + (c.hours ? esc(c.hours) : "ดูเวลาเปิด-ปิดล่าสุดใน Google Maps") + "</dd>";
-    return "<article class=\"cafe\">" +
-      "<div class=\"chips\"><span class=\"chip\">" + esc(c.province) + "</span>" + (c.zone ? "<span class=\"chip\">" + esc(c.zone) + "</span>" : "") + "</div>" +
-      "<h3>" + esc(c.name) + "</h3>" +
-      "<dl>" + rows + "</dl>" +
-      "<div class=\"share\" style=\"margin-top:auto\"><a class=\"sh primary\" href=\"" + esc(mapUrl) + "\" target=\"_blank\" rel=\"noopener\">เปิดใน Google Maps</a></div>" +
-    "</article>";
+    return "<article class=\"cafe\"><div class=\"chips\"><span class=\"chip\">" + esc(c.province) + "</span><span class=\"chip\">" + esc(c.zone) + "</span></div><div class=\"tags\">" + (c.tags || []).map(function (t) { return "<span class=\"tag\">" + esc(t) + "</span>"; }).join("") + "</div><h3>" + esc(c.name) + "</h3><dl>" +
+      (c.address ? "<dt>ที่อยู่</dt><dd>" + esc(c.address) + "</dd>" : "") + (c.highlight ? "<dt>จุดเด่น</dt><dd>" + esc(c.highlight) + "</dd>" : "") + (c.photo ? "<dt>มุมถ่ายรูป</dt><dd>" + esc(c.photo) + "</dd>" : "") + "<dt>เวลาเปิด-ปิด</dt><dd>" + (c.hours ? esc(c.hours) : "ดูเวลาล่าสุดใน Google Maps") + "</dd></dl>" +
+      "<div class=\"share\"><a class=\"sh primary\" href=\"" + mapsUrl(c) + "\" target=\"_blank\" rel=\"noopener\">เปิดหมุดใน Google Maps</a></div></article>";
   }).join("");
 }
 $("prov").addEventListener("change", renderCafes);
 
 function renderLists() {
   $("lists").innerHTML = LISTS[current].map(function (l) {
-    var ytUrl = l.yt || "https://music.youtube.com/search?q=" + encodeURIComponent(l.q);
-    var spUrl = l.sp || "https://open.spotify.com/search/" + encodeURIComponent(l.q);
-    return "<div class=\"list\">" +
-      "<span class=\"kind\">" + esc(l.kind) + "</span>" +
-      "<h3>" + esc(l.title) + "</h3>" +
-      "<p>" + esc(l.desc) + "</p>" +
-      "<div class=\"share\">" +
-        "<a class=\"sh primary\" href=\"" + esc(ytUrl) + "\" target=\"_blank\" rel=\"noopener\">YouTube</a>" +
-        "<a class=\"sh\" href=\"" + esc(spUrl) + "\" target=\"_blank\" rel=\"noopener\">Spotify</a>" +
-      "</div>" +
-    "</div>";
+    var q = encodeURIComponent(l.q);
+    var yt = l.yt || "https://www.youtube.com/results?search_query=" + q;
+    var sp = l.sp || "https://open.spotify.com/search/" + q;
+    return "<article class=\"list\"><span class=\"kind\">" + esc(l.kind) + "</span><h3>" + esc(l.title) + "</h3><p>" + esc(l.desc) + "</p><div class=\"share\">" +
+      "<a class=\"sh primary\" href=\"" + yt + "\" target=\"_blank\" rel=\"noopener\">ฟังบน YouTube</a><a class=\"sh\" href=\"" + sp + "\" target=\"_blank\" rel=\"noopener\">Spotify</a></div></article>";
   }).join("");
 }
 
 function setMood(k, scroll) {
-  if (!MOODS[k]) return;
+  if (!MOODS[k]) k = "tired";
   current = k;
-  document.querySelectorAll(".mood").forEach(function (b) {
-    b.setAttribute("aria-pressed", b.getAttribute("data-k") === k ? "true" : "false");
-  });
-  var sh = " " + MOODS[k].short;
-  $("m1").textContent = sh;
-  $("m2").textContent = sh;
-  $("m3").textContent = sh;
-  renderArticle();
-  renderQuotes();
-  renderCafes();
-  renderLists();
-  if (scroll) {
-    $("z1").scrollIntoView({ behavior: "smooth" });
-  }
+  var bs = document.querySelectorAll(".mood");
+  for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-k") === k ? "true" : "false");
+  ["m1", "m2", "m3"].forEach(function (id) { $(id).textContent = MOODS[k].short; });
+  renderArticle(); renderQuotes(); renderCafes(); renderLists();
+  try { if (location.hash !== "#" + k) history.replaceState(null, "", "#" + k); } catch (e) {}
+  if (scroll) { try { $("z1").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) {} }
 }
-
-/* เลื่อนหน้าและรางการ์ด */
-document.addEventListener("click", function (e) {
-  var go = e.target.closest("[data-go]");
-  if (go) {
-    var el = $(go.getAttribute("data-go"));
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    return;
-  }
-  var rb = e.target.closest("[data-rail]");
-  if (rb) {
-    var rail = $(rb.getAttribute("data-rail"));
-    var dir = Number(rb.getAttribute("data-dir"));
-    if (rail) rail.scrollBy({ left: dir * 320, behavior: "smooth" });
-  }
-});
-
-/* ปุ่มลอยกลับไปเลือกมู้ด */
-var fab = $("fab");
-fab.addEventListener("click", function () { $("moodsec").scrollIntoView({ behavior: "smooth" }); });
-window.addEventListener("scroll", function () {
-  var rect = $("moodsec").getBoundingClientRect();
-  fab.hidden = rect.bottom > 0;
-}, { passive: true });
-
-/* ระบบฝึกหายใจ 4-2-6 (5 รอบ) */
-var bTimer = null, bRunning = false;
-function stopBreath() {
-  bRunning = false;
-  clearTimeout(bTimer);
-  $("orb").className = "orb";
-  $("blabel").textContent = "พร้อมเมื่อคุณพร้อม";
-  $("bbtn").textContent = "เริ่มหายใจ";
-}
-function runBreath(round) {
-  if (!bRunning) return;
-  if (round > 5) {
-    stopBreath();
-    $("blabel").textContent = "ครบ 5 รอบแล้ว ใจเบาขึ้นไหม";
-    return;
-  }
-  $("orb").className = "orb in";
-  $("blabel").textContent = "รอบที่ " + round + "/5 · หายใจเข้าช้าๆ...";
-  bTimer = setTimeout(function () {
-    if (!bRunning) return;
-    $("orb").className = "orb hold";
-    $("blabel").textContent = "รอบที่ " + round + "/5 · กลั้นไว้สักครู่...";
-    bTimer = setTimeout(function () {
-      if (!bRunning) return;
-      $("orb").className = "orb out";
-      $("blabel").textContent = "รอบที่ " + round + "/5 · ผ่อนลมหายใจออกยาวๆ...";
-      bTimer = setTimeout(function () {
-        runBreath(round + 1);
-      }, 6000);
-    }, 2000);
-  }, 4000);
-}
-$("bbtn").addEventListener("click", function () {
-  if (bRunning) {
-    stopBreath();
-  } else {
-    bRunning = true;
-    $("bbtn").textContent = "หยุด";
-    runBreath(1);
-  }
-});
-
-/* เริ่มต้นหน้าเว็บ */
 renderProvinces();
-setMood("tired", false);
+setMood((location.hash || "").replace("#", ""), false);
+window.addEventListener("hashchange", function () { var h = location.hash.replace("#", ""); if (MOODS[h] && h !== current) setMood(h, false); });
+
+var h = new Date().getHours();
+$('greet').textContent = h < 5 ? 'ดึกแล้ว พักสักหน่อยนะ' : h < 11 ? 'อรุณสวัสดิ์ เริ่มวันแบบช้าๆ ได้เลย' : h < 16 ? 'สวัสดียามบ่าย แวะนั่งพักตรงนี้' : h < 19 ? 'สวัสดียามเย็น วันนี้ผ่านมาได้แล้ว' : 'ค่ำแล้ว วางทุกอย่างลงได้เลย';
+
+var ICONS = {
+  tired: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8 8 0 1 1 10.5 6a6.5 6.5 0 0 0 9.5 9.5z"/></svg>',
+  chill: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg>',
+  past: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>',
+  fresh: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg>'
+};
+document.querySelectorAll('.mood').forEach(function (b) { b.insertAdjacentHTML('afterbegin', ICONS[b.getAttribute('data-k')] || ''); });
+
+var ARTICLES2 = {
+  tired: [ARTICLES.tired, { title: 'สามนาทีที่ช่วยให้ใจเบาลง', body: ['ถ้าวันนี้ไม่มีแรงเหลือ ไม่ต้องหาวิธีใหญ่ๆ เริ่มจากสามนาทีนี้ก็พอ นาทีแรก ปล่อยไหล่ให้ลงและคลายกราม นาทีที่สอง หายใจช้าๆ นับในใจว่าเข้า สี่ ออก หก นาทีที่สาม นึกถึงสิ่งเล็กๆ ที่ผ่านไปได้ดีในวันนี้ แม้จะเป็นแค่การกินข้าวตรงเวลา', 'ที่เหลือของวันไม่ต้องสมบูรณ์แบบ ขอแค่คุณใจดีกับตัวเองมากกว่าเมื่อเช้านิดเดียวก็พอ'] }],
+  chill: [ARTICLES.chill, { title: 'ทำไมเราควรมีเวลาไม่ทำอะไรเลย', body: ['เราโตมากับความเชื่อว่าต้องใช้เวลาให้คุ้ม แต่ใจเราก็ต้องมีช่วงว่างเหมือนกับห้องที่ต้องมีที่ให้เดิน ลองนั่งมองต้นไม้นอกหน้าต่างสักสิบนาที ไม่ต้องคิดว่าจะได้อะไรกลับมา', 'ความคิดดีๆ มักมาตอนที่เราไม่ได้พยายาม และถ้าไม่มี ก็ไม่เป็นไร เพราะการได้พักเองก็เป็นสิ่งที่ได้แล้ว'] }],
+  past: [ARTICLES.past, { title: 'เรื่องเล่าของเราสำคัญเสมอ', body: ['ทุกคนมีเรื่องที่เล่าครั้งไหนก็ยังยิ้มได้ อาจเป็นร้านข้าวหน้าบ้าน เพลงที่เปิดในรถคันแรก หรือคนที่เคยทำอาหารให้กิน เรื่องเล็กๆ เหล่านี้คือสิ่งที่ทำให้เราเป็นเรา', 'ลองเลือกหนึ่งเรื่องแล้วเล่าให้คนในครอบครัวฟังสัปดาห์นี้ คนฟังมักประทับใจมากกว่าที่คุณคิด และคนเล่าก็จะรู้สึกอุ่นใจด้วย'] }],
+  fresh: [ARTICLES.fresh, { title: 'ถ้าวันนี้ยังไม่พร้อม ก็ไม่เป็นไร', body: ['การเริ่มต้นใหม่ไม่จำเป็นต้องเริ่มวันนี้ บางทีสิ่งที่ต้องทำคือเก็บแรงและความคิดไว้ก่อน แล้วค่อยเลือกวันที่ใจนิ่งพอ', 'ระหว่างนี้ลองทำสิ่งเล็กๆ ที่ช่วยให้ใจพร้อมขึ้น เช่น นอนให้พอ เดินเล่นสิบนาที หรือคุยกับคนที่ไว้ใจ เมื่อถึงวันนั้น คุณจะเริ่มได้เบากว่าที่คิด'] }]
+};
+var artIdx = {};
+function renderArticle() {
+  var list = (ARTICLES2 || {})[current] || [ARTICLES[current]];
+  var a = list[((artIdx || {})[current] || 0) % list.length];
+  $('article').innerHTML = '<h3>' + esc(a.title) + '</h3>' + a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + (list.length > 1 ? '<div class="share"><button class="sh" type="button" id="nextArt">อ่านบทอื่น</button></div>' : '');
+}
+$('article').addEventListener('click', function (e) { if (e.target.closest('#nextArt')) { artIdx[current] = (artIdx[current] || 0) + 1; renderArticle(); } });
+renderArticle();
+
+var running = false, timers = [], tick = null;
+var PH = [['inh', 'หายใจเข้า', 4], ['hold', 'กลั้นไว้สั้นๆ', 1], ['out', 'ผ่อนลมหายใจออกช้าๆ', 6]];
+function stopB(msg) {
+  running = false; timers.forEach(clearTimeout); timers = []; clearInterval(tick);
+  $('orb').className = 'orb'; $('bcount').textContent = '';
+  $('blabel').textContent = msg || 'พร้อมเมื่อคุณพร้อม'; $('bbtn').textContent = 'เริ่มหายใจ';
+}
+function runPhase(n, i) {
+  if (!running) return;
+  if (n >= 5) { stopB('ทำได้ดีมาก ลองสังเกตว่าตอนนี้ใจรู้สึกอย่างไร'); return; }
+  var ph = PH[i], left = ph[2];
+  $('orb').className = 'orb ' + ph[0];
+  $('blabel').textContent = ph[1] + (i === 0 ? '  (รอบ ' + (n + 1) + '/5)' : '');
+  $('bcount').textContent = left;
+  clearInterval(tick);
+  tick = setInterval(function () { left--; if (left > 0) $('bcount').textContent = left; }, 1000);
+  timers.push(setTimeout(function () { runPhase(i === 2 ? n + 1 : n, (i + 1) % 3); }, ph[2] * 1000));
+}
+function toggleB(e) { if (e) e.preventDefault(); if (running) { stopB(); return; } running = true; $('bbtn').textContent = 'หยุด'; runPhase(0, 0); }
+$('bbtn').addEventListener('click', toggleB);
+document.addEventListener('visibilitychange', function () { if (document.hidden && running) stopB(); });
+
+var fab = $('fab');
+fab.addEventListener('click', function () { $('moods').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+window.addEventListener('scroll', function () { fab.hidden = window.scrollY < 700; }, { passive: true });
+
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function railScroll(r, dir) { r.scrollBy({ left: dir * Math.max(280, r.clientWidth * 0.8), behavior: reduceMotion ? 'auto' : 'smooth' }); }
+document.querySelectorAll('.rbtn').forEach(function (b) {
+  b.addEventListener('click', function () { railScroll($(b.getAttribute('data-rail')), +b.getAttribute('data-dir')); });
+});
+document.querySelectorAll('.rail').forEach(function (r) {
+  r.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); railScroll(r, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); railScroll(r, -1); }
+  });
+});
+document.querySelectorAll('[data-go]').forEach(function (b) {
+  b.addEventListener('click', function () { var t = $(b.getAttribute('data-go')); if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); });
+});
+
+var STORY_HANDLE = '@crewbrewlus';
+var STORY_LINK = 'tainpunum-web.github.io/mum-pak-jai103';
+var PAL = {
+  tired: { bg: ['#1e4d33', '#2e7d4f', '#50C878'], ink: '#f2fff5' },
+  chill: { bg: ['#c3ecc9', '#e9f5d8', '#f0dcc0'], ink: '#1e4d33' },
+  past: { bg: ['#e3c9a8', '#d8b48a', '#a8c9a5'], ink: '#3a2615' },
+  fresh: { bg: ['#50C878', '#a6e3ad', '#f6e7c9'], ink: '#10261a' }
+};
+var storyBlob = null, storyUrl = '', storyMsg = '', storyFile = null, lastFocus = null;
+
+function copyText(text) {
+  function fb() {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('คัดลอกข้อความแล้ว'); } catch (x) { toast('เลือกข้อความแล้วคัดลอกเอง'); }
+    document.body.removeChild(ta);
+  }
+  try { navigator.clipboard.writeText(text).then(function () { toast('คัดลอกข้อความแล้ว'); }, fb); } catch (e) { fb(); }
+}
+function rr(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+function wrapLines(c, text, maxW) {
+  var parts;
+  try { parts = Array.from(new Intl.Segmenter('th', { granularity: 'word' }).segment(text), function (s) { return s.segment; }); }
+  catch (e) { parts = text.split(''); }
+  var lines = [], line = '';
+  parts.forEach(function (w) {
+    var t = line + w;
+    if (line && c.measureText(t).width > maxW) { lines.push(line.trim()); line = w.replace(/^\s+/, ''); }
+    else line = t;
+  });
+  if (line.trim()) lines.push(line.trim());
+  return lines;
+}
+function drawStory(q, k) {
+  var W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var c = cv.getContext('2d'), p = PAL[k] || PAL.tired;
+  var g = c.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, p.bg[0]); g.addColorStop(0.55, p.bg[1]); g.addColorStop(1, p.bg[2]);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  [[200, 360, 560, p.bg[2]], [900, 760, 620, p.bg[0]], [260, 1500, 640, p.bg[1]], [880, 1700, 520, p.bg[2]]].forEach(function (b) {
+    var rg = c.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
+    rg.addColorStop(0, b[3] + 'cc'); rg.addColorStop(1, b[3] + '00');
+    c.fillStyle = rg; c.fillRect(0, 0, W, H);
+  });
+  for (var i = 0; i < 4500; i++) { c.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.06).toFixed(3) + ')'; c.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
+
+  var disp = '"Mali", "Noto Sans Thai", sans-serif', body = '"Niramit", "Noto Sans Thai", sans-serif';
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.fillStyle = p.ink; c.font = '600 56px ' + disp; c.fillText('มุมพักใจ', W / 2, 310);
+
+  var cx = 90, cy = 380, cw = 900, ch = 1090;
+  c.save(); c.shadowColor = 'rgba(40,30,15,0.28)'; c.shadowBlur = 70; c.shadowOffsetY = 30;
+  c.fillStyle = '#fffaf1'; rr(c, cx, cy, cw, ch, 72); c.fill(); c.restore();
+
+  var mx = W / 2, y0 = cy + 250;
+  c.strokeStyle = '#50C878'; c.lineWidth = 8; c.lineCap = 'round';
+  [-30, 0, 30].forEach(function (dx) {
+    c.beginPath(); c.moveTo(mx + dx, y0 - 18); c.bezierCurveTo(mx + dx - 16, y0 - 44, mx + dx + 16, y0 - 62, mx + dx, y0 - 92); c.stroke();
+  });
+  c.fillStyle = '#dff3e2'; c.beginPath(); c.ellipse(mx, y0 + 104, 90, 12, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#C19A6B'; c.lineWidth = 14; c.beginPath(); c.arc(mx + 68, y0 + 38, 25, -Math.PI / 2, Math.PI / 2); c.stroke();
+  c.fillStyle = '#C19A6B'; c.beginPath(); c.moveTo(mx - 62, y0); c.lineTo(mx + 62, y0); c.lineTo(mx + 62, y0 + 40);
+  c.quadraticCurveTo(mx + 62, y0 + 98, mx, y0 + 98); c.quadraticCurveTo(mx - 62, y0 + 98, mx - 62, y0 + 40); c.closePath(); c.fill();
+
+  var size = 80, lines = [], lh = 0;
+  c.fillStyle = '#1b3a29';
+  for (; size >= 46; size -= 4) {
+    c.font = '600 ' + size + 'px ' + disp; lines = wrapLines(c, q, 740); lh = size * 1.6;
+    if (lines.length * lh <= 480) break;
+  }
+  var top = 800 + (480 - lines.length * lh) / 2 + size * 1.05;
+  lines.forEach(function (l, n) { c.fillText(l, W / 2, top + n * lh); });
+
+  c.font = '500 34px ' + body;
+  var lab = MOODS[k].short, tw = c.measureText(lab).width + 64;
+  rr(c, W / 2 - tw / 2, 1334, tw, 72, 36); c.fillStyle = '#dff3e2'; c.fill();
+  c.fillStyle = '#2b5a3c'; c.textBaseline = 'middle'; c.fillText(lab, W / 2, 1371);
+
+  c.textBaseline = 'alphabetic'; c.fillStyle = p.ink; c.font = '500 40px ' + body; c.fillText(STORY_HANDLE, W / 2, 1565);
+  if (STORY_LINK) { c.font = '400 32px ' + body; c.fillText(STORY_LINK, W / 2, 1620); }
+  return cv;
+}
+function openStory(i) {
+  var q = QUOTES[current][i], k = current;
+  lastFocus = document.activeElement;
+  $('storyHint').textContent = 'กำลังสร้างการ์ด...';
+  $('storyImg').removeAttribute('src');
+  $('storyShare').hidden = true;
+  $('sheet').hidden = false; document.documentElement.style.overflow = 'hidden';
+  $('storyClose').focus();
+  var fonts = [];
+  try { fonts = [document.fonts.load('600 70px Mali'), document.fonts.load('500 34px Niramit')]; } catch (e) {}
+  Promise.all(fonts).catch(function () {}).then(function () {
+    drawStory(q, k).toBlob(function (blob) {
+      if (!blob) { $('storyHint').textContent = 'สร้างรูปไม่สำเร็จ ลองกดอีกครั้ง'; return; }
+      if (storyUrl) URL.revokeObjectURL(storyUrl);
+      storyBlob = blob; storyUrl = URL.createObjectURL(blob); storyMsg = shareLinks(q).msg;
+      $('storyImg').src = storyUrl;
+      var file = new File([blob], 'mumpakjai-story.png', { type: 'image/png' });
+      var can = false;
+      try { can = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
+      storyFile = can ? file : null; $('storyShare').hidden = !can;
+      $('storyHint').textContent = can
+        ? 'กดแชร์ แล้วเลือก Instagram และเลือกสตอรี่'
+        : 'หน้านี้ส่งเข้า IG Story โดยตรงไม่ได้ กดค้างที่รูปแล้วเลือกบันทึก จากนั้นเปิดแอป Instagram เพิ่มรูปลงสตอรี่ หรือเปิดเว็บนี้ในเบราว์เซอร์บนมือถือเพื่อกดแชร์ได้ทันที';
+    }, 'image/png');
+  });
+}
+function closeStory() {
+  $('sheet').hidden = true; document.documentElement.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('quotes').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-story]'); if (!b) return;
+  openStory(+b.getAttribute('data-story'));
+});
+$('storyClose').addEventListener('click', closeStory);
+$('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeStory(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('sheet').hidden) closeStory(); });
+$('storyShare').addEventListener('click', function () {
+  if (!storyFile) return;
+  navigator.share({ files: [storyFile], title: 'มุมพักใจ', text: storyMsg }).catch(function (e) {
+    if (e && e.name !== 'AbortError') toast('แชร์จากหน้านี้ไม่ได้ ให้บันทึกรูปแล้วเพิ่มในแอป Instagram');
+  });
+});
+$('storyCopyTxt').addEventListener('click', function () { copyText(storyMsg); });
+$('storyCopyImg').addEventListener('click', function () {
+  function no() { toast('คัดลอกรูปไม่ได้ ให้กดค้างที่รูปแล้วเลือกบันทึก'); }
+  try { navigator.clipboard.write([new ClipboardItem({ 'image/png': storyBlob })]).then(function () { toast('คัดลอกรูปแล้ว'); }, no); } catch (e) { no(); }
+});
+</script>
+<script>
+(function () {
+  var b = document.getElementById("playHere"), box = document.getElementById("playBox");
+  if (!b || !box) return;
+  b.addEventListener("click", function () {
+    var open = b.getAttribute("aria-expanded") === "true";
+    if (open) { box.innerHTML = ""; b.setAttribute("aria-expanded", "false"); b.textContent = "ฟังในหน้านี้"; return; }
+    box.innerHTML = '<iframe class="player" title="เพลย์ลิสต์ของมุมพักใจ" src="https://www.youtube.com/embed/videoseries?list=PLOrXV4s8nl_EFoqdwEp7Q5Q2I5yW6z-zw" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    b.setAttribute("aria-expanded", "true"); b.textContent = "ปิดตัวเล่น";
+  });
+})();
 </script>
 </body>
 </html>
