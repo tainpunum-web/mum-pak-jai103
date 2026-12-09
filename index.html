@@ -276,6 +276,7 @@ a { color: var(--accent-text); }
 .day-banner { background: var(--accent); color: var(--accent-ink); padding: 14px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 6px; text-align: center; }
 .day-banner p { font-weight: 600; }
 .day-banner button { justify-self: center; font: inherit; font-size: 0.8em; padding: 6px 16px; min-height: 40px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.lbtn { font-size: 0.85em; letter-spacing: 0.02em; }
 .sheet-in .hint { margin-top: 0; }
 
 /* breathing band */
@@ -399,6 +400,7 @@ img { max-width: 100%; }
       <button class="sbtn" type="button" data-size="21" aria-pressed="false" aria-label="ตัวอักษรกลาง">ก</button>
       <button class="sbtn" type="button" data-size="24" aria-pressed="false" aria-label="ตัวอักษรใหญ่">ก+</button>
       <button class="sbtn tbtn" type="button" id="theme" aria-label="สลับโหมดมืดหรือสว่าง" aria-pressed="false" data-track="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></g></svg></button>
+      <button class="sbtn lbtn" type="button" id="lang" aria-label="Switch to English" data-track="lang">EN</button>
     </div>
   </div>
 </header>
@@ -664,16 +666,19 @@ var LISTS = {
 var current = "tired";
 function $(id) { return document.getElementById(id); }
 function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+var EN = {"มุมพักใจ":"Mum Pak Jai","เลือกมู้ด":"Pick a mood","อ่านสั้นๆ":"Quick read","ร้านกาแฟ":"Cafés","เพลง":"Music","ขนาดตัวอักษร":"Text size","ก-":"A-","ก":"A","ก+":"A+","สำหรับทุกวัย ทุกจังหวะชีวิต":"For every age, every rhythm of life","วันนี้ใจคุณ":"How is your heart","รู้สึกอย่างไร":"feeling today?","เลือกสักข้อที่ใกล้ที่สุด แล้วเราจะเลือกบทความสั้นๆ คำคม ร้านกาแฟ และเพลงที่เข้ากับวันนี้ให้":"Pick the one that feels closest, and we'll choose a short read, quotes, cafés and music to match your day.","เลือกมู้ดของวันนี้":"Pick today's mood","กดที่การ์ด หน้าเว็บทั้งหมดด้านล่างจะเปลี่ยนตามมู้ดที่เลือก":"Tap a card and everything below will change to match your mood","อ่านสั้นๆ สำหรับ":"A quick read for","การ์ดคำคม":"Quote cards","กดส่งต่อให้คนที่คิดถึง หรือคัดลอกข้อความไปวางใน IG Story":"Share with someone you miss, or copy the text into an IG Story","กด “ทำการ์ดแชร์ IG” แล้วเลือกได้ว่าจะเป็นสตอรี่ (9:16) หรือโพสต์ (4:5) พร้อมปุ่มบันทึกรูป สำหรับสตอรี่ ให้เพิ่มสติกเกอร์ลิงก์ในแอป Instagram แล้ววางลิงก์เว็บ ใครกดที่การ์ดก็จะเข้ามาที่เว็บนี้ได้ (เว็บคัดลอกลิงก์ให้แล้วตอนกดทำการ์ด)":"Tap “Make IG card”, then choose Story (9:16) or Post (4:5) with a save-image button. For a Story, add a link sticker in the Instagram app and paste the website link, so anyone who taps the card can visit this site (the link is copied for you when you make the card).","บันทึกของฉัน":"My journal","ข้อความที่กดเก็บไว้ จะอยู่ในเครื่องนี้เท่านั้น ไม่ส่งไปไหนและไม่มีใครเห็น":"Quotes you save stay on this device only. Nothing is sent anywhere and nobody else can see them.","สุ่มเปิดดู 1 เรื่องเก่า":"Open 1 old entry at random","หายใจหนึ่งนาที":"One-minute breathing","หายใจเข้า 4 วินาที กลั้นสั้นๆ แล้วผ่อนออกช้าๆ 6 วินาที ทำซ้ำ 5 รอบ ดูวงกลมแล้วหายใจตามได้เลย":"Breathe in for 4 seconds, hold briefly, then breathe out slowly for 6 seconds. Repeat 5 rounds. Watch the circle and breathe along.","พร้อมเมื่อคุณพร้อม":"Ready when you are","เริ่มหายใจ":"Start breathing","ร้านกาแฟสำหรับ":"Cafés for","ร้านที่เงียบ ร่มรื่น หรืออบอุ่น กดหมุดเพื่อเปิดเส้นทางใน Google Maps":"Quiet, leafy or cozy spots. Tap a pin to open directions in Google Maps","จังหวัด":"Province","เพลงสำหรับ":"Music for","เพลย์ลิสต์ที่คัดมาให้เข้ากับอารมณ์นี้ เลือกฟังบน YouTube หรือ Spotify":"Playlists picked to match this feeling. Listen on YouTube or Spotify","เปิดฟังได้เลย":"Listen right here","เพลย์ลิสต์ที่เจ้าของเว็บเลือก":"Playlist picked by the site owner","เปิดจาก YouTube Music แล้วฟังไปด้วยตอนอ่านหรือนั่งจิบกาแฟ เหมาะกับทุกมู้ด":"Open YouTube Music and listen while you read or sip coffee. Works with every mood.","▶ กดเล่นเพลย์ลิสต์ใน YouTube Music":"▶ Play the playlist on YouTube Music","พักได้เสมอ ไม่ต้องรีบ":"Rest whenever you need, no rush","ติดตามร้านและเพลงที่เลือกมาให้ได้ที่":"Follow the cafés and music we picked at","ดูตัวอย่างธีมคริสต์มาสและปีใหม่":"Preview the Christmas and New Year themes","แชร์การ์ดลง Instagram":"Share a card to Instagram","โพสต์":"Post","สตอรี่":"Story","ส่งข้อความ":"Message","ตัวอย่างหน้าตา":"Preview","ส่งข้อความ...":"Message...","&nbsp; พักใจสักนิด ☕ มุมพักใจ":"Take a little rest ☕ Mum Pak Jai","แชร์ไป Instagram":"Share to Instagram","บันทึกรูป":"Save image","คัดลอกรูป":"Copy image","คัดลอกลิงก์เว็บ":"Copy website link","คัดลอกข้อความ":"Copy text","ปิด":"Close","เปลี่ยนมู้ด ↑":"Change mood ↑","ไปยังส่วนต่างๆ":"Jump to sections","ตัวอักษรเล็ก":"Small text","ตัวอักษรกลาง":"Medium text","ตัวอักษรใหญ่":"Large text","สลับโหมดมืดหรือสว่าง":"Toggle dark or light mode","เลือกความรู้สึก":"Choose a feeling","การ์ดก่อนหน้า":"Previous card","การ์ดถัดไป":"Next card","การ์ดคำคม เลื่อนซ้ายขวาได้":"Quote cards, scroll left and right","กรองตามแท็ก":"Filter by tag","ร้านก่อนหน้า":"Previous café","ร้านถัดไป":"Next café","รายการร้านกาแฟ เลื่อนซ้ายขวาได้":"Café list, scroll left and right","เพลย์ลิสต์ก่อนหน้า":"Previous playlist","เพลย์ลิสต์ถัดไป":"Next playlist","เพลย์ลิสต์ เลื่อนซ้ายขวาได้":"Playlists, scroll left and right","เลือกรูปแบบที่จะแชร์":"Choose a format to share","ตัวอย่างหน้าตาใน Instagram":"Instagram preview","ตัวอย่างการ์ดคำคม":"Quote card preview","ฟังในหน้านี้":"Listen on this page","พักใจสักนิด ☕ มุมพักใจ":"Take a little rest ☕ Mum Pak Jai","วันเหนื่อยล้าจากการทำงาน":"A tiring day at work","อยากวางทุกอย่างลงสักครู่":"I want to put everything down for a moment","วันที่เหนื่อยจากงาน":"a day worn out from work","วันสบายๆ อยากอยู่กับตัวเอง":"A calm day, time for myself","ไม่ต้องคุยกับใคร ไม่ต้องรีบไปไหน":"No one to talk to, nowhere to rush","วันสบายๆ อยู่กับตัวเอง":"a calm day with myself","คิดถึงวันวาน":"Missing the old days","สำหรับผู้ใหญ่และวัยเก๋า ที่มีเรื่องราวให้ย้อนนึก":"For adults and elders with memories to look back on","วันที่คิดถึงวันวาน":"a day missing the past","ต้องการกำลังใจเริ่มต้นใหม่":"Needing courage to start over","อยากเริ่มอีกครั้ง แต่ยังไม่แน่ใจ":"I want to begin again, but I'm not sure yet","วันที่อยากเริ่มใหม่":"a day to start fresh","คำคมวันนี้ · มุมพักใจ":"Today's quote · Mum Pak Jai","ที่เหนื่อย เพราะคุณทำมามากแล้ว":"You're tired because you've done so much","วันนี้คุณอาจตอบข้อความไปหลายสิบฉบับ ประชุมต่อเนื่อง และยังต้องคิดว่าเย็นนี้จะกินอะไร ความเหนื่อยที่ตามมาไม่ได้แปลว่าคุณทำได้ไม่ดี มันแค่บอกว่าคุณใช้แรงไปเยอะ":"Today you may have answered dozens of messages, sat through back-to-back meetings, and still had to figure out what to eat tonight. The tiredness that follows doesn't mean you did badly. It just says you spent a lot of energy.","ก่อนจะทำอย่างอื่นต่อ ลองนั่งลงสักห้านาที วางโทรศัพท์ไว้ไกลมือ ดื่มน้ำหรือชาอุ่นๆ แล้วปล่อยให้หัวไม่ต้องคิดอะไร งานที่ค้างอยู่จะยังอยู่ตรงนั้นเมื่อคุณกลับไป แต่คุณจะกลับไปด้วยใจที่เบาขึ้น":"Before doing anything else, sit down for five minutes. Put your phone out of reach, have some water or warm tea, and let your mind think about nothing. The work will still be there when you go back, but you'll return with a lighter heart.","คืนนี้ไม่ต้องสรุปว่าชีวิตเป็นอย่างไร แค่ผ่านวันนี้ไปให้ได้ก็เก่งมากพอแล้ว":"Tonight you don't have to sum up how life is going. Getting through today is already enough.","สามนาทีที่ช่วยให้ใจเบาลง":"Three minutes to lighten your heart","ถ้าวันนี้ไม่มีแรงเหลือ ไม่ต้องหาวิธีใหญ่ๆ เริ่มจากสามนาทีนี้ก็พอ นาทีแรก ปล่อยไหล่ให้ลงและคลายกราม นาทีที่สอง หายใจช้าๆ นับในใจว่าเข้า สี่ ออก หก นาทีที่สาม นึกถึงสิ่งเล็กๆ ที่ผ่านไปได้ดีในวันนี้ แม้จะเป็นแค่การกินข้าวตรงเวลา":"If you have no energy left today, you don't need a big method. These three minutes are enough. First minute: drop your shoulders and relax your jaw. Second minute: breathe slowly and count in your head, in for four, out for six. Third minute: think of one small thing that went well today, even if it was just eating on time.","ที่เหลือของวันไม่ต้องสมบูรณ์แบบ ขอแค่คุณใจดีกับตัวเองมากกว่าเมื่อเช้านิดเดียวก็พอ":"The rest of the day doesn't have to be perfect. Being just a little kinder to yourself than this morning is enough.","อยู่กับตัวเองก็เป็นเวลาที่ดี":"Time with yourself is time well spent","บางวันเราไม่ได้เศร้า ไม่ได้เหนื่อย แค่ไม่อยากเจอใคร และนั่นไม่ใช่เรื่องผิดปกติ การอยู่กับตัวเองคือเวลาที่ใจได้จัดของที่กองอยู่ในหัวอย่างเงียบๆ":"Some days we aren't sad and we aren't tired. We just don't want to see anyone, and that's perfectly normal. Time alone is when the heart quietly sorts the pile of things stacked up in your head.","ลองทำสิ่งเล็กๆ ที่ไม่ต้องมีเป้าหมาย เดินเล่นช้าๆ ชงเครื่องดื่มที่ชอบ เปิดหน้าต่างให้ลมเข้า ไม่ต้องถ่ายรูปไม่ต้องบอกใคร ให้เป็นช่วงเวลาที่เป็นของคุณคนเดียว":"Try something small with no goal. Walk slowly, make a drink you love, open a window and let the breeze in. No photos, no telling anyone. Let it be a moment that belongs only to you.","ความสงบไม่ต้องไปหาที่ไกล บางครั้งมันอยู่ในแก้วกาแฟตรงหน้านี่เอง":"Calm doesn't have to be found far away. Sometimes it's right here in the cup of coffee in front of you.","ทำไมเราควรมีเวลาไม่ทำอะไรเลย":"Why we should have time to do nothing","เราโตมากับความเชื่อว่าต้องใช้เวลาให้คุ้ม แต่ใจเราก็ต้องมีช่วงว่างเหมือนกับห้องที่ต้องมีที่ให้เดิน ลองนั่งมองต้นไม้นอกหน้าต่างสักสิบนาที ไม่ต้องคิดว่าจะได้อะไรกลับมา":"We grew up believing we must make our time worth it, but the heart needs empty space too, just like a room needs room to walk. Try watching the trees outside the window for ten minutes, without thinking about what you'll get back.","ความคิดดีๆ มักมาตอนที่เราไม่ได้พยายาม และถ้าไม่มี ก็ไม่เป็นไร เพราะการได้พักเองก็เป็นสิ่งที่ได้แล้ว":"Good ideas often come when we aren't trying, and if none come, that's fine, because resting is already something gained.","วันวานยังอยู่ในใจเสมอ":"Yesterday always stays in the heart","เพลงเก่า กลิ่นอาหารที่คุ้นเคย หรือภาพถ่ายใบเก่า สิ่งเหล่านี้พาเรากลับไปยังวันที่เคยมีใครอยู่ข้างๆ การคิดถึงไม่ได้แปลว่าเรายึดติด แต่แปลว่าสิ่งนั้นมีค่ากับเรามาก":"An old song, the smell of familiar food, an old photograph. These take us back to days when someone was beside us. Missing something doesn't mean we're clinging on. It means it mattered a great deal to us.","ลองเล่าเรื่องวันเก่าให้ใครสักคนฟัง หรือจดเรื่องที่ยังจำได้ลงสมุดเล่มเล็กๆ เรื่องราวของคุณเป็นสิ่งที่คนรุ่นหลังอยากรู้มากกว่าที่คุณคิด":"Try telling a story from the old days to someone, or write down what you still remember in a small notebook. Your stories are something later generations want to hear more than you think.","วันนี้ที่นั่งอยู่ตรงนี้ก็เป็นอีกหน้าหนึ่งในเรื่องของคุณ และยังเขียนต่อได้เสมอ":"Today, sitting right here, is another page in your story, and you can always keep writing.","เรื่องเล่าของเราสำคัญเสมอ":"Our stories always matter","ทุกคนมีเรื่องที่เล่าครั้งไหนก็ยังยิ้มได้ อาจเป็นร้านข้าวหน้าบ้าน เพลงที่เปิดในรถคันแรก หรือคนที่เคยทำอาหารให้กิน เรื่องเล็กๆ เหล่านี้คือสิ่งที่ทำให้เราเป็นเรา":"Everyone has a story that still makes them smile no matter how many times they tell it. Maybe it's the rice shop near home, the song playing in your first car, or the person who used to cook for you. These small stories make us who we are.","ลองเลือกหนึ่งเรื่องแล้วเล่าให้คนในครอบครัวฟังสัปดาห์นี้ คนฟังมักประทับใจมากกว่าที่คุณคิด และคนเล่าก็จะรู้สึกอุ่นใจด้วย":"Pick one and tell it to your family this week. Listeners are often more touched than you expect, and the teller feels warmer too.","เริ่มใหม่ ไม่ต้องใหญ่ก็ได้":"Starting over doesn't have to be big","การเริ่มต้นใหม่มักน่ากลัวเพราะเรามองไปที่ปลายทางไกลๆ แล้วรู้สึกว่ามันห่างเหลือเกิน ลองเปลี่ยนมามองแค่ก้าวแรกที่เล็กจนแทบไม่มีอะไรต้องกลัว":"Starting over often feels scary because we look at the faraway finish line and feel it is so far. Try looking only at the first step, so small there is almost nothing to fear.","วันนี้อาจเป็นแค่การจัดโต๊ะ ส่งข้อความหาใครสักคน หรือเขียนความตั้งใจลงกระดาษหนึ่งบรรทัด ก้าวเล็กๆ ที่ทำซ้ำทุกวันพาไปไกลกว่าการรอให้พร้อมสมบูรณ์":"Today it might be just tidying your desk, texting someone, or writing one line of your intention on paper. Small steps repeated every day take you further than waiting until you are perfectly ready.","ถ้าวันไหนล้ม ก็แค่ลุกขึ้นแล้วเริ่มอีกครั้ง ไม่มีใครนับว่าคุณเริ่มกี่รอบ":"If you fall one day, just get up and start again. No one is counting how many times you've started.","ถ้าวันนี้ยังไม่พร้อม ก็ไม่เป็นไร":"If you're not ready today, that's okay","การเริ่มต้นใหม่ไม่จำเป็นต้องเริ่มวันนี้ บางทีสิ่งที่ต้องทำคือเก็บแรงและความคิดไว้ก่อน แล้วค่อยเลือกวันที่ใจนิ่งพอ":"Starting over doesn't have to begin today. Sometimes what's needed is to save your energy and thoughts first, then choose a day when your mind is steady enough.","ระหว่างนี้ลองทำสิ่งเล็กๆ ที่ช่วยให้ใจพร้อมขึ้น เช่น นอนให้พอ เดินเล่นสิบนาที หรือคุยกับคนที่ไว้ใจ เมื่อถึงวันนั้น คุณจะเริ่มได้เบากว่าที่คิด":"In the meantime, try small things that help you feel readier, like sleeping enough, taking a ten-minute walk, or talking to someone you trust. When the day comes, you'll start more lightly than you think.","พักไม่ใช่การยอมแพ้ แต่คือการเก็บแรงไว้เดินต่อ":"Resting isn't giving up, it's saving strength to keep walking.","วันนี้เก่งมากแล้ว ที่เหลือพรุ่งนี้ค่อยว่ากัน":"You've done so well today. The rest can wait until tomorrow.","ไม่ต้องแบกทุกอย่างไว้คนเดียวตลอดเวลา":"You don't have to carry everything alone all the time.","ไม่ต้องรีบหายเหนื่อยก็ได้ ใจต้องการเวลาของมัน":"You don't have to recover in a hurry. Your heart needs its own time.","วางงานลงสักนิด แล้วหายใจลึกๆ ให้ตัวเองฟัง":"Set the work down for a moment and take a deep breath for yourself.","คนที่ทำเต็มที่ทุกวัน ก็มีสิทธิ์พักเหมือนกัน":"Someone who gives their all every day deserves to rest too.","ความเหนื่อยไม่ได้แปลว่าอ่อนแอ มันแค่บอกว่าเราสู้มานาน":"Being tired doesn't mean you're weak. It means you've been strong for a long time.","วันนี้ได้แค่นี้ก็พอ พรุ่งนี้ค่อยว่ากัน":"This much today is enough. Tomorrow can wait.","น้ำอุ่นหนึ่งแก้วกับเวลาเงียบๆ ก็คือการดูแลใจแล้ว":"A glass of warm water and some quiet time is already caring for your heart.","ปิดหน้าจอสักสิบนาที ให้ใจได้ตามทันตัวเอง":"Turn off the screen for ten minutes and let your heart catch up with you.","ไม่ตอบทุกข้อความทันทีก็ไม่เป็นไร ใจสำคัญกว่า":"It's okay not to answer every message right away. Your heart matters more.","ถ้าวันนี้หนัก แปลว่าเราผ่านมันมาได้อีกวัน":"If today was heavy, it means you got through another day.","นอนหลับสนิทสักคืน ช่วยได้มากกว่าที่คิด":"One deep night of sleep helps more than you think.","ไม่ต้องแบกทุกเรื่องคนเดียว ขอความช่วยเหลือได้เสมอ":"You don't have to carry everything alone. You can always ask for help.","ใจที่ได้พัก จะกลับมามีแรงเองอย่างนุ่มนวล":"A rested heart will gently regain its strength on its own.","เวลาอยู่กับตัวเอง คือเวลาที่ใจได้พักหายใจ":"Time with yourself is when the heart gets to breathe.","ไม่ต้องมีแผนก็ได้ วันนี้ขอแค่ใจสงบ":"You don't need a plan. Today, a calm heart is enough.","กาแฟอุ่นๆ หนึ่งแก้ว กับเวลาเงียบๆ ก็พอแล้ว":"A cup of warm coffee and some quiet time is enough.","ที่นั่งริมหน้าต่างกับกาแฟร้อน เป็นความสุขที่ไม่ต้องใช้เงินเยอะ":"A seat by the window with hot coffee is happiness that doesn't cost much.","วันธรรมดาที่เงียบๆ ก็เป็นวันดีได้":"An ordinary quiet day can be a good day.","ปล่อยให้เวลาเดินช้าๆ แล้วเดินไปพร้อมกัน":"Let time move slowly, and walk along with it.","บางวันแค่ได้นั่งเฉยๆ ก็เป็นของขวัญ":"Some days, just sitting still is a gift.","ฟังเพลงที่ชอบ จิบของอุ่นๆ แล้วปล่อยใจให้ว่าง":"Listen to a song you love, sip something warm, and let your mind be empty.","ไม่มีอะไรต้องพิสูจน์ในวันนี้ มีแค่ลมหายใจที่สบายๆ":"There's nothing to prove today, just easy breathing.","กลิ่นกาแฟยามเช้า คือการทักทายที่อ่อนโยนของวัน":"The smell of morning coffee is the gentle greeting of the day.","ความสงบไม่ได้อยู่ไกล มันอยู่ในช่วงพักสั้นๆ ของเรา":"Calm isn't far away. It's in our short breaks.","อ่านหนังสือสักสองหน้า ก็ให้ใจได้เดินเล่นแล้ว":"Read two pages of a book and let your heart go for a walk.","อยู่กับปัจจุบัน แล้วจิบทีละคำ":"Be in the present and sip one mouthful at a time.","ชีวิตไม่จำเป็นต้องเร็ว เพื่อจะไปถึงที่ที่ดี":"Life doesn't have to be fast to reach a good place.","วันนี้ขอให้ใจเบา เหมือนไอน้ำที่ลอยขึ้นจากแก้ว":"May your heart be light today, like steam rising from the cup.","ทุกวันที่ผ่านมา คือเรื่องราวที่เราสร้างไว้เอง":"Every day gone by is a story we built ourselves.","คิดถึงได้เสมอ เพราะมันมีค่ากับเรามาก":"You can always miss it, because it meant so much to us.","เพลงเก่าไม่เคยแก่ มันแค่รอให้เรากลับมาฟัง":"Old songs never grow old. They just wait for us to come back and listen.","เรื่องเก่าที่ยังยิ้มได้ คือสมบัติที่ไม่มีใครเอาไปได้":"An old story that still makes you smile is a treasure no one can take away.","ความทรงจำดีๆ เป็นเหมือนบ้านหลังเล็กๆ ในใจ":"Good memories are like a small house in the heart.","คิดถึงใครสักคน แปลว่าเรายังรักษาความอบอุ่นไว้ได้":"Missing someone means we've kept our warmth.","เพลงเก่าพาเรากลับไปนั่งในวันที่เรายังเด็กอีกครั้ง":"An old song takes us back to sit in the days when we were young again.","ทุกริ้วรอยคือเรื่องเล่าที่เราผ่านมาด้วยกัน":"Every wrinkle is a story we lived through together.","อดีตสอนให้เรารู้ว่าอะไรสำคัญกับใจจริงๆ":"The past teaches us what truly matters to the heart.","บางวันคิดถึงบ้าน บางวันคิดถึงตัวเองในวันนั้น":"Some days we miss home, some days we miss ourselves back then.","ขอบคุณคนที่เคยอยู่ข้างๆ ในวันที่เรายังไม่แข็งแรง":"Thank you to those who were beside us when we weren't yet strong.","ของเก่าที่เก็บไว้ ไม่ใช่การติดอยู่ แต่คือการรักษาความหมาย":"Keeping old things isn't being stuck. It's preserving meaning.","วันวานไม่ได้หายไปไหน มันกลายเป็นส่วนหนึ่งของเราแล้ว":"Yesterday hasn't gone anywhere. It has become part of us.","หยิบรูปเก่ามาดูสักใบ แล้วยิ้มให้คนในรูปหน่อย":"Take out one old photo and smile at the person in it.","ความคิดถึงเป็นหลักฐานว่าเราเคยมีสิ่งดีๆ":"Missing someone is proof that we once had something good.","ก้าวเล็กๆ ก็ยังนับว่าเป็นการเดินทาง":"Even a small step still counts as a journey.","ไม่ต้องพร้อมที่สุด ขอแค่กล้าเริ่ม":"You don't have to be fully ready, just brave enough to begin.","วันพรุ่งนี้ยังว่างเปล่า รอให้คุณเขียนลงไป":"Tomorrow is still blank, waiting for you to write on it.","เริ่มจากเรื่องเล็กที่สุดก่อน ก็ถือว่าเริ่มแล้ว":"Starting with the smallest thing already counts as starting.","วันนี้ยังไม่พร้อมก็ได้ ขอแค่ไม่ทิ้งตัวเอง":"It's fine not to be ready today, just don't abandon yourself.","ทุกคนล้มได้ ที่สำคัญคือค่อยๆ ลุกขึ้นอย่างอ่อนโยน":"Everyone can fall. What matters is getting up gently.","หนึ่งก้าวเล็กๆ วันนี้ ดีกว่าแผนใหญ่ที่รอวันพรุ่งนี้":"One small step today is better than a big plan waiting for tomorrow.","ไม่ต้องเก่งตั้งแต่ครั้งแรก ขอแค่กล้าลอง":"You don't have to be good the first time, just brave enough to try.","ถ้าทางเดิมไม่ใช่ ทางใหม่ก็รออยู่เสมอ":"If the old path isn't right, a new one is always waiting.","จดสิ่งที่อยากทำไว้หนึ่งอย่าง แล้วเริ่มด้วยห้านาที":"Write down one thing you want to do and start with five minutes.","เราไม่ได้ช้า เรากำลังเดินในจังหวะของตัวเอง":"We aren't slow. We're walking at our own rhythm.","ความกลัวเป็นเรื่องปกติ ตอนที่เรากำลังจะเติบโต":"Fear is normal when we are about to grow.","วันใหม่ให้โอกาสใหม่ แม้เมื่อวานจะไม่เป็นดั่งใจ":"A new day brings new chances, even if yesterday didn't go as hoped.","ใจที่ยังอยากเริ่มใหม่ คือใจที่ยังมีแรงสู้":"A heart that still wants to start over is a heart that still has fight.","ปลูกต้นเล็กๆ วันนี้ แล้วรดน้ำด้วยความใจเย็น":"Plant a small tree today and water it with patience.","คริสต์มาสนี้ ขอให้ใจอบอุ่นเหมือนโกโก้ร้อนแก้วโปรด":"This Christmas, may your heart be as warm as your favorite hot cocoa.","ของขวัญที่ดีที่สุดวันนี้ อาจเป็นเวลาเงียบๆ ที่ได้อยู่กับตัวเอง":"The best gift today might be quiet time with yourself.","จิบเครื่องดื่มอุ่นๆ ท่ามกลางอากาศเย็น แล้วปล่อยให้ใจช้าลงสักนิด":"Sip something warm in the cold air and let your heart slow down a little.","เริ่มต้นปีใหม่อย่างใจเย็น ไม่ต้องรีบเก่งในวันแรก":"Begin the new year gently. There's no need to be great on day one.","มกราคมไม่ต้องเป็นเดือนแห่งเป้าหมายใหญ่ แค่ตั้งหลักให้มั่นก็พอ":"January doesn't have to be the month of big goals. Finding your footing is enough.","ค่อยๆ จัดโต๊ะ จัดใจ แล้วค่อยๆ ไปต่อ":"Slowly tidy your desk, tidy your heart, then slowly move on.","ปีใหม่ไม่ได้ต้องการคนใหม่ แค่ต้องการเราที่ใจดีกับตัวเองกว่าเดิม":"The new year doesn't need a new you, just a you who is kinder to yourself.","เลือกเรื่องเล็กๆ หนึ่งเรื่อง แล้วทำสม่ำเสมอ ก็เป็นการเริ่มต้นที่งดงามแล้ว":"Choosing one small thing and doing it steadily is already a beautiful beginning.","ถ้าวันนี้ยังไม่พร้อม พรุ่งนี้ก็ยังเป็นวันที่ดีสำหรับการเริ่ม":"If you aren't ready today, tomorrow is still a good day to start.","ขอบคุณปีเก่าที่สอนเรา แล้วเดินเข้าปีใหม่ด้วยฝีเท้าเบาๆ":"Thank the old year for teaching us, then walk into the new year with light steps.","ขอให้ปี 2570 ใจสงบมากกว่าเร่งรีบ และอบอุ่นมากกว่าที่คิด":"May 2027 bring more calm than rush, and more warmth than you expect.","ปทุมธานี":"Pathum Thani","ขอนแก่น":"Khon Kaen","กาฬสินธุ์":"Kalasin","ถ.ประดิษฐ์":"Pradit Rd.","ถ.โสมพะมิตร":"Somphamit Rd.","ถ.สุจินดา":"Sujinda Rd.","คลองหลวง":"Khlong Luang","กลางเมือง":"Klang Mueang","ส่วนใหญ่ 09:00–17:00 (เช็กวันหยุดใน Google Maps)":"Usually 09:00–17:00 (check holidays on Google Maps)","ร้านมัทฉะ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery":"Matcha shop with a relaxed vibe, seating, and delivery orders","คาเฟ่ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery":"Café with a relaxed vibe, seating, and delivery orders","ร้านดริปกาแฟ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery":"Drip coffee shop with a relaxed vibe, seating, and delivery orders","ร้านเอสเปรสโซ่ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery":"Espresso bar with a relaxed vibe, seating, and delivery orders","ร้านกาแฟ บรรยากาศสบายๆ มีที่นั่ง รับออเดอร์ delivery":"Coffee shop with a relaxed vibe, seating, and delivery orders","กาแฟ":"Coffee","ดริปกาแฟ":"Drip coffee","บรรยากาศสวน":"Garden vibe","มัทฉะ":"Matcha","มีที่นั่ง":"Seating","สบายๆ":"Relaxed","เอสเปรสโซ่":"Espresso","ที่อยู่":"Address","จุดเด่น":"Highlights","มุมถ่ายรูป":"Photo spot","เวลาเปิด-ปิด":"Opening hours","ดูเวลาล่าสุดใน Google Maps":"See the latest hours on Google Maps","เปิดหมุดใน Google Maps":"Open pin in Google Maps","ทุกจังหวัด":"All provinces","ยังไม่มีร้านในจังหวัดนี้สำหรับมู้ดนี้ ลองเลือก “ทุกจังหวัด”":"No cafés in this province for this mood yet. Try “All provinces”.","ส่ง LINE":"Send via LINE","ทำการ์ดแชร์ IG":"Make IG card","เก็บไว้":"Save","ฝากถึงตัวเองพรุ่งนี้":"Leave for tomorrow's me","ส่งต่อแบบไม่ระบุตัวตน":"Share anonymously","อ่านบทอื่น":"Read another","ฟังบน YouTube":"Listen on YouTube","เพลงบรรเลง":"Instrumental","เปียโนผ่อนคลายหลังเลิกงาน":"Relaxing piano after work","เสียงเปียโนช้าๆ ให้ไหล่ลดลง":"Slow piano to let your shoulders drop","ป็อปอบอุ่นหัวใจ":"Warm pop","เพลงไทยฟังสบายตอนเย็น":"Easy Thai songs for the evening","เนื้อร้องอบอุ่น ไม่เร่งจังหวะ":"Warm lyrics, unhurried rhythm","กีตาร์อะคูสติกยามบ่าย":"Afternoon acoustic guitar","นั่งจิบกาแฟแล้วปล่อยเวลาไหลไป":"Sip coffee and let time drift by","อินดี้ไทยเบาๆ":"Gentle Thai indie","เหมาะกับวันที่อยู่กับตัวเอง":"Perfect for days with yourself","เพลงเก่าฟังสบาย":"Easy oldies","เพลงไทยสุนทราภรณ์":"Suntaraporn Thai classics","เพลงที่พาย้อนวันเก่า ฟังได้ทั้งบ้าน":"Songs that take you back, good for the whole family","เพลงลูกกรุงและเพลงยุค 80":"Luk krung and 80s songs","คัดเพลงที่คุ้นหู เสียงนุ่มลื่น":"Familiar tunes with smooth, soft voices","เพลงให้กำลังใจเริ่มต้นใหม่":"Songs of encouragement for a fresh start","เนื้อเพลงบอกว่าไม่เป็นไร ค่อยๆ เริ่มได้":"Lyrics that say it's okay, you can start slowly","ดนตรีสดใสยามเช้า":"Bright morning music","จังหวะเบา ฟังตอนจัดโต๊ะเตรียมเริ่มวัน":"Light rhythm for tidying your desk and starting the day","ดึกแล้ว พักสักหน่อยนะ":"It's late. Take a little rest.","อรุณสวัสดิ์ เริ่มวันแบบช้าๆ ได้เลย":"Good morning. Feel free to start your day slowly.","สวัสดียามบ่าย แวะนั่งพักตรงนี้":"Good afternoon. Stop by and rest here.","สวัสดียามเย็น วันนี้ผ่านมาได้แล้ว":"Good evening. You made it through today.","ค่ำแล้ว วางทุกอย่างลงได้เลย":"It's evening. You can put everything down now.","หายใจเข้า":"Breathe in","กลั้นไว้สั้นๆ":"Hold briefly","ผ่อนลมหายใจออกช้าๆ":"Breathe out slowly","ทำได้ดีมาก ลองสังเกตว่าตอนนี้ใจรู้สึกอย่างไร":"Well done. Notice how your heart feels now.","หยุด":"Stop","คัดลอกข้อความแล้ว":"Text copied","เลือกข้อความแล้วคัดลอกเอง":"Text selected. Please copy it yourself.","กำลังสร้างการ์ด...":"Creating the card...","สร้างรูปไม่สำเร็จ ลองกดอีกครั้ง":"Couldn't create the image. Please try again.","ข้อความนี้เก็บไว้แล้ว":"This quote is already saved","ฝากไว้แล้ว พรุ่งนี้จะเตือนให้กลับมาอ่าน":"Saved. We'll remind you to read it tomorrow.","เก็บไว้ในบันทึกแล้ว":"Saved to your journal","เบราว์เซอร์นี้ไม่ให้บันทึก ข้อมูลจะหายเมื่อปิดหน้า":"This browser won't save. Your data will be lost when you close the page.","ทั้งหมด":"All","ลบ":"Delete","ข้อความที่คุณฝากไว้ให้ตัวเอง":"A message you left for yourself","รับทราบ เก็บเข้าบันทึก":"Got it, add to journal","เก็บเข้าบันทึกแล้ว":"Added to your journal","ยังไม่มีบันทึกให้สุ่ม":"No entries to pick from yet","วันนั้นผ่านมาแล้ว และคุณก็ก้าวผ่านมาได้ 🌿":"That day has passed, and you've come through it. 🌿","บันทึกรูปแล้ว กำลังเปิด Instagram":"Image saved. Opening Instagram.","กำลังบันทึก ถ้าไม่ขึ้น ให้กดค้างที่รูป หรือกดแชร์แล้วเลือกบันทึก":"Saving. If nothing happens, press and hold the image, or tap share and choose Save.","คัดลอกรูปไม่ได้ ให้กดค้างที่รูปแล้วเลือกบันทึก":"Couldn't copy the image. Press and hold the image and choose Save.","คัดลอกรูปแล้ว":"Image copied","เปลี่ยนเป็นโหมดสว่าง":"Switch to light mode","เปลี่ยนเป็นโหมดมืด":"Switch to dark mode","ดูตัวอย่างธีมคริสต์มาส":"Preview the Christmas theme","ดูตัวอย่างธีมปีใหม่ต่อ":"Preview the New Year theme next","ปิดตัวอย่างธีมเทศกาล":"Turn off the theme preview","สวัสดีปีใหม่ 2570 ขอให้ใจเบาและสุขภาพดี":"Happy New Year 2027. May your heart be light and your health be good.","สุขสันต์คริสต์มาส ขอให้ใจอบอุ่นนะ":"Merry Christmas. May your heart be warm.","เริ่มต้นปีใหม่อย่างใจเย็น ไม่ต้องรีบเก่งในวันแรก เลือกมู้ดที่ใกล้ใจที่สุด แล้วเราจะเลือกบทความ คำคม ร้านกาแฟ และเพลงให้":"Begin the new year gently. No need to be great on day one. Pick the mood closest to your heart and we'll choose a read, quotes, cafés and music for you.","จิบเครื่องดื่มอุ่นๆ ท่ามกลางอากาศเย็นปลายปี เลือกมู้ดที่ใกล้ใจที่สุด แล้วเราจะเลือกบทความ คำคม ร้านกาแฟ และเพลงให้":"Sip something warm in the cool end-of-year air. Pick the mood closest to your heart and we'll choose a read, quotes, cafés and music for you.","เหนื่อยงาน":"Work-tired","อยากพัก":"Need a rest","คิดถึงบ้าน":"Homesick","เหนื่อยใจ":"Heart-weary","ขอบคุณตัวเอง":"Grateful to myself","วันนี้":"Today","จิบอุ่นๆ ท่ามกลางอากาศเย็นปลายปี":"Sip something warm in the cool end-of-year air","ตั้งหลักเดือนมกราคมแบบไม่กดดัน":"Find your footing in January without pressure","ชงเครื่องดื่มอุ่นๆ สักแก้ว แล้วนั่งให้ใจช้าลง":"Make a warm drink and sit while your heart slows down","ปิดแจ้งเตือนสักหนึ่งชั่วโมง ให้ตัวเองได้พักจริงๆ":"Silence notifications for an hour and truly rest","ส่งข้อความสั้นๆ ถึงคนที่คิดถึง ไม่ต้องรอโอกาสพิเศษ":"Send a short message to someone you miss, no special occasion needed","เลือกเรื่องเล็กๆ หนึ่งเรื่องที่อยากดูแลตัวเองในปีนี้":"Pick one small thing you want to care for in yourself this year","ไม่ต้องรีบทำตามเป้าหมายใหญ่ ให้เวลาตัวเองค่อยๆ ตั้งหลัก":"No need to rush big goals. Give yourself time to settle in slowly","ถ้าวันไหนยังไม่ไหว พักได้ แล้วค่อยกลับมาเริ่มใหม่":"If you can't some day, rest, then come back and start again"};
+var LANG = "th"; try { LANG = localStorage.getItem("mpj_lang") === "en" ? "en" : "th"; } catch (e) {}
+function T(x) { return LANG === "en" && EN[x] ? EN[x] : x; }
 function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2200); }
 
 /* ขนาดตัวอักษร */
 function setSize(px) {
   document.documentElement.style.setProperty("--base", px + "px");
-  var bs = document.querySelectorAll(".sbtn");
+  var bs = document.querySelectorAll(".sbtn[data-size]");
   for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-size") === String(px) ? "true" : "false");
   try { localStorage.setItem("hj-size", String(px)); } catch (e) {}
 }
-document.querySelectorAll(".sbtn").forEach(function (b) { b.addEventListener("click", function () { setSize(b.getAttribute("data-size")); }); });
+document.querySelectorAll(".sbtn[data-size]").forEach(function (b) { b.addEventListener("click", function () { setSize(b.getAttribute("data-size")); }); });
 try { var sv = localStorage.getItem("hj-size"); if (sv) setSize(sv); } catch (e) {}
 
 /* มู้ด */
@@ -687,7 +692,7 @@ $("moods").addEventListener("click", function (e) {
 });
 
 function shareLinks(text) {
-  var msg = "“" + text + "” จากมุมพักใจ";
+  var msg = "“" + T(text) + "” " + (LANG === "en" ? "from Mum Pak Jai" : "จากมุมพักใจ");
   var line = "https://line.me/R/share?text=" + encodeURIComponent(msg + " " + SITE_URL);
   var fb = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SITE_URL) + "&quote=" + encodeURIComponent(msg);
   return { msg: msg, line: line, fb: fb };
@@ -712,7 +717,7 @@ function renderQuotes() {
 
 function renderProvinces() {
   var seen = {}; var opts = ["<option value=\"\">ทุกจังหวัด</option>"];
-  CAFES.forEach(function (c) { if (!seen[c.province]) { seen[c.province] = 1; opts.push("<option>" + esc(c.province) + "</option>"); } });
+  CAFES.forEach(function (c) { if (!seen[c.province]) { seen[c.province] = 1; opts.push("<option value=\"" + esc(c.province) + "\">" + esc(c.province) + "</option>"); } });
   $("prov").innerHTML = opts.join("");
 }
 function mapsUrl(c) { return c.url || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.name + " " + (c.address || c.province)); }
@@ -790,7 +795,7 @@ function runPhase(n, i) {
   if (n >= 5) { stopB('ทำได้ดีมาก ลองสังเกตว่าตอนนี้ใจรู้สึกอย่างไร'); return; }
   var ph = PH[i], left = ph[2];
   $('orb').className = 'orb ' + ph[0];
-  $('blabel').textContent = ph[1] + (i === 0 ? '  (รอบ ' + (n + 1) + '/5)' : '');
+  $('blabel').textContent = T(ph[1]) + (i === 0 ? (LANG === 'en' ? '  (round ' : '  (รอบ ') + (n + 1) + '/5)' : '');
   $('bcount').textContent = left;
   clearInterval(tick);
   tick = setInterval(function () { left--; if (left > 0) $('bcount').textContent = left; }, 1000);
@@ -876,6 +881,7 @@ var LAYOUT = {
   post: { W: 1080, H: 1350, label: 112, cy: 150, ch: 880, cup: 200, txt: 340, txtH: 330, chip: 720, handle: 1135 }
 };
 function drawCard(q, k, fmt) {
+  q = T(q);
   var L = LAYOUT[fmt] || LAYOUT.story, W = L.W, H = L.H, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   var c = cv.getContext('2d'), p = season() === 'ny' ? PAL_NY : season() === 'xmas' ? PAL_X : (PAL[k] || PAL.tired);
   var g = c.createLinearGradient(0, 0, W, H);
@@ -901,7 +907,7 @@ function drawCard(q, k, fmt) {
   }
   var disp = '"Mali", "Noto Sans Thai", sans-serif', body = '"Niramit", "Noto Sans Thai", sans-serif';
   c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-  c.fillStyle = p.ink; c.font = '600 56px ' + disp; c.fillText('มุมพักใจ', W / 2, L.label);
+  c.fillStyle = p.ink; c.font = '600 56px ' + disp; c.fillText(T('มุมพักใจ'), W / 2, L.label);
 
   var cx = 90, cy = L.cy, cw = 900, ch = L.ch;
   c.save(); c.shadowColor = 'rgba(40,30,15,0.28)'; c.shadowBlur = 70; c.shadowOffsetY = 30;
@@ -933,7 +939,7 @@ function drawCard(q, k, fmt) {
   lines.forEach(function (l, n) { c.fillText(l, W / 2, top + n * lh); });
 
   c.font = '500 34px ' + body;
-  var lab = MOODS[k].short, tw = c.measureText(lab).width + 64;
+  var lab = T(MOODS[k].short), tw = c.measureText(lab).width + 64;
   rr(c, W / 2 - tw / 2, cy + L.chip, tw, 72, 36); c.fillStyle = '#dff3e2'; c.fill();
   c.fillStyle = '#2b5a3c'; c.textBaseline = 'middle'; c.fillText(lab, W / 2, cy + L.chip + 37);
 
@@ -982,7 +988,8 @@ function ready(tok, blob, ext, mime) {
   $('storySave').textContent = save;
   var h;
   var nm = { story: 'สตอรี่', post: 'โพสต์', dm: 'ส่งข้อความ' }[curFmt];
-  h = can ? 'กดแชร์ไป Instagram แล้วเลือก' + nm + ' ได้เลย' : 'กดแชร์ไป Instagram ระบบจะบันทึกรูปให้และเปิดแอป จากนั้นเลือกรูปล่าสุดเพื่อ' + (curFmt === 'dm' ? 'ส่งข้อความ' : 'ลง' + nm);
+  if (LANG === 'en') h = can ? 'Tap share to Instagram, then choose ' + { story: 'Story', post: 'Post', dm: 'Message' }[curFmt] : 'Tap share to Instagram. We will save the image and open the app, then pick the latest photo to ' + (curFmt === 'dm' ? 'send as a message' : 'post as a ' + { story: 'Story', post: 'Post' }[curFmt]);
+  else h = can ? 'กดแชร์ไป Instagram แล้วเลือก' + nm + ' ได้เลย' : 'กดแชร์ไป Instagram ระบบจะบันทึกรูปให้และเปิดแอป จากนั้นเลือกรูปล่าสุดเพื่อ' + (curFmt === 'dm' ? 'ส่งข้อความ' : 'ลง' + nm);
   $('storyHint').textContent = h;
 }
 function closeStory() {
@@ -1007,18 +1014,18 @@ function jAdd(q, to) {
   var ok = jSave(a); renderJournal();
   toast(to ? 'ฝากไว้แล้ว พรุ่งนี้จะเตือนให้กลับมาอ่าน' : 'เก็บไว้ในบันทึกแล้ว'); if (!ok) toast('เบราว์เซอร์นี้ไม่ให้บันทึก ข้อมูลจะหายเมื่อปิดหน้า');
 }
-function jAgo(d) { var n = dayNo() - d; return n <= 0 ? 'วันนี้' : n + ' วันก่อน'; }
+function jAgo(d) { var n = dayNo() - d; return LANG === 'en' ? (n <= 0 ? 'today' : n + (n === 1 ? ' day ago' : ' days ago')) : (n <= 0 ? 'วันนี้' : n + ' วันก่อน'); }
 function renderJournal() {
   var a = jLoad().filter(function (x) { return !x.to || x.to <= dayNo(); }), cnt = {};
   a.forEach(function (x) { cnt[x.tag] = (cnt[x.tag] || 0) + 1; });
   var top = Object.keys(cnt).sort(function (x, y) { return cnt[y] - cnt[x]; })[0];
-  $('jrSum').innerHTML = a.length ? 'เก็บไว้แล้ว <b>' + a.length + '</b> เรื่อง · ช่วงนี้ใจเจอ <b>' + esc(top) + '</b> บ่อยที่สุด (' + cnt[top] + ' ครั้ง)' : 'ยังไม่มีบันทึก กดปุ่ม “เก็บไว้” ใต้การ์ดคำคมที่ถูกใจ แล้วกลับมาเปิดอ่านย้อนหลังได้ที่นี่';
+  $('jrSum').innerHTML = LANG === 'en' ? (a.length ? 'Saved <b>' + a.length + '</b> ' + (a.length === 1 ? 'entry' : 'entries') + ' · lately your heart meets <b>' + esc(T(top)) + '</b> most often (' + cnt[top] + (cnt[top] === 1 ? ' time' : ' times') + ')' : 'Nothing saved yet. Tap “Save” under a quote you like, then come back here to read it later.') : (a.length ? 'เก็บไว้แล้ว <b>' + a.length + '</b> เรื่อง · ช่วงนี้ใจเจอ <b>' + esc(top) + '</b> บ่อยที่สุด (' + cnt[top] + ' ครั้ง)' : 'ยังไม่มีบันทึก กดปุ่ม “เก็บไว้” ใต้การ์ดคำคมที่ถูกใจ แล้วกลับมาเปิดอ่านย้อนหลังได้ที่นี่');
   $('jrFilter').innerHTML = a.length ? ['ทั้งหมด'].concat(JTAGS).map(function (t) {
     var v = t === 'ทั้งหมด' ? '' : t;
-    return '<button class="tg" type="button" data-j="filter" data-t="' + esc(v) + '" aria-pressed="' + (jFilter === v) + '">' + esc(t) + (v && cnt[v] ? ' ' + cnt[v] : '') + '</button>';
+    return '<button class="tg" type="button" data-j="filter" data-t="' + esc(v) + '" aria-pressed="' + (jFilter === v) + '">' + esc(T(t)) + (v && cnt[v] ? ' ' + cnt[v] : '') + '</button>';
   }).join('') : '';
   $('jrList').innerHTML = a.filter(function (x) { return !jFilter || x.tag === jFilter; }).map(function (x) {
-    return '<div class="jr-item"><p>' + esc(x.q) + '</p><small>' + jAgo(x.d) + '</small><div class="jr-row">' +
+    return '<div class="jr-item"><p>' + esc(T(x.q)) + '</p><small>' + jAgo(x.d) + '</small><div class="jr-row">' +
       JTAGS.map(function (t) { return '<button class="tg" type="button" data-j="tag" data-id="' + x.id + '" data-t="' + esc(t) + '" aria-pressed="' + (x.tag === t) + '">' + esc(t) + '</button>'; }).join('') +
       '<button class="tg jr-del" type="button" data-j="del" data-id="' + x.id + '" aria-label="ลบ">ลบ</button></div></div>';
   }).join('');
@@ -1027,10 +1034,10 @@ function jBanner() {
   var a = jLoad().filter(function (x) { return x.to && x.to <= dayNo() && !x.seen; });
   var b = $('dayBanner');
   if (!a.length) { b.hidden = true; return; }
-  b.innerHTML = '<small>ข้อความที่คุณฝากไว้ให้ตัวเอง</small><p>“' + esc(a[0].q) + '”</p><button type="button" data-j="seen">รับทราบ เก็บเข้าบันทึก</button>'; b.hidden = false;
+  b.innerHTML = '<small>ข้อความที่คุณฝากไว้ให้ตัวเอง</small><p>“' + esc(T(a[0].q)) + '”</p><button type="button" data-j="seen">รับทราบ เก็บเข้าบันทึก</button>'; b.hidden = false;
 }
 function anonShare(q) {
-  var txt = 'ไม่ต้องตอบก็ได้นะ แค่อยากส่งข้อความนี้ให้ ถ้าวันนี้เหนื่อยอยู่\n\n“' + q + '”\n\nจากคนที่ไม่ระบุชื่อ\n' + SITE_URL;
+  var txt = LANG === 'en' ? 'No need to reply. I just wanted to send you this, in case you are tired today.\n\n“' + T(q) + '”\n\nFrom someone anonymous\n' + SITE_URL : 'ไม่ต้องตอบก็ได้นะ แค่อยากส่งข้อความนี้ให้ ถ้าวันนี้เหนื่อยอยู่\n\n“' + q + '”\n\nจากคนที่ไม่ระบุชื่อ\n' + SITE_URL;
   if (navigator.share) navigator.share({ text: txt }).catch(function (e) { if (e && e.name !== 'AbortError') copyText(txt); });
   else copyText(txt);
 }
@@ -1048,7 +1055,7 @@ document.addEventListener('click', function (e) {
     var old = jLoad().filter(function (x) { return (!x.to || x.to <= dayNo()) && x.d < dayNo(); }), pool = old.length ? old : jLoad().filter(function (x) { return !x.to || x.to <= dayNo(); }), p = $('jrPick');
     if (!pool.length) { toast('ยังไม่มีบันทึกให้สุ่ม'); return; }
     var x = pool[Math.floor(Math.random() * pool.length)];
-    p.innerHTML = '<small>เมื่อ ' + jAgo(x.d) + ' · ' + esc(x.tag) + '</small><p>“' + esc(x.q) + '”</p><small>วันนั้นผ่านมาแล้ว และคุณก็ก้าวผ่านมาได้ 🌿</small>'; p.hidden = false;
+    p.innerHTML = '<small>' + (LANG === 'en' ? 'Saved ' : 'เมื่อ ') + jAgo(x.d) + ' · ' + esc(T(x.tag)) + '</small><p>“' + esc(T(x.q)) + '”</p><small>วันนั้นผ่านมาแล้ว และคุณก็ก้าวผ่านมาได้ 🌿</small>'; p.hidden = false;
   }
 });
 renderJournal(); jBanner();
@@ -1056,7 +1063,7 @@ renderJournal(); jBanner();
 function tickQuotes() {
   var now = Date.now() + 7 * 3600000, left = 86400000 - (now % 86400000);
   var h = Math.floor(left / 3600000), mm = Math.floor((left % 3600000) / 60000);
-  $('qnext').textContent = 'คำคมใบใหม่มาทุกเที่ยงคืน (เวลาไทย) อีกประมาณ ' + h + ' ชม. ' + mm + ' นาที';
+  $('qnext').textContent = LANG === 'en' ? 'A new quote arrives every midnight (Thai time), in about ' + h + ' h ' + mm + ' min' : 'คำคมใบใหม่มาทุกเที่ยงคืน (เวลาไทย) อีกประมาณ ' + h + ' ชม. ' + mm + ' นาที';
   if (dayNo() !== shownDay) { shownDay = dayNo(); buildQuotes(); renderQuotes(); }
 }
 var shownDay = dayNo();
@@ -1069,7 +1076,7 @@ $('storyShare').addEventListener('click', function () {
   if (!storyBlob) return;
   function openIG() { var u = curFmt === 'story' ? 'instagram://story-camera' : curFmt === 'dm' ? 'instagram://direct-inbox' : 'instagram://library'; try { window.location.href = u; } catch (e) {} }
   if (storyFile) {
-    navigator.share({ files: [storyFile], title: 'มุมพักใจ', text: storyMsg }).catch(function (e) {
+    navigator.share({ files: [storyFile], title: T('มุมพักใจ'), text: storyMsg }).catch(function (e) {
       if (e && e.name !== 'AbortError') { $('storySave').click(); toast('บันทึกรูปแล้ว กำลังเปิด Instagram'); setTimeout(openIG, 700); }
     });
   } else { $('storySave').click(); toast('บันทึกรูปแล้ว กำลังเปิด Instagram'); setTimeout(openIG, 700); }
@@ -1206,6 +1213,53 @@ setInterval(function () { if (!XMAS_FORCE) { var se = season(), cl = document.do
     b.setAttribute("aria-expanded", "true"); b.textContent = "ปิดตัวเล่น";
   });
 })();
+
+/* ===== ภาษาไทย / English: แปลข้อความทั้งหน้าจากพจนานุกรม EN ===== */
+var ORIG = new WeakMap(), AORIG = new WeakMap(), AT = ['aria-label', 'title', 'alt'], TH_RE = /[\u0e00-\u0e7f]/;
+function trText(n) {
+  var v = n.nodeValue, t = v.trim(); if (!t || !EN[t]) return;
+  if (!ORIG.has(n)) ORIG.set(n, v); n.nodeValue = v.replace(t, EN[t]);
+}
+function trAttrs(el) {
+  AT.forEach(function (a) {
+    var v = el.getAttribute && el.getAttribute(a); if (!v || !EN[v]) return;
+    var m = AORIG.get(el) || {}; if (!m[a]) { m[a] = v; AORIG.set(el, m); } el.setAttribute(a, EN[v]);
+  });
+}
+function trTree(root) {
+  if (root.nodeType === 3) { trText(root); return; }
+  if (root.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(root.tagName)) return;
+  trAttrs(root);
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())) { if (n.nodeType === 3) { if (!/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)) trText(n); } else trAttrs(n); }
+}
+function trRestore() {
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())) {
+    if (n.nodeType === 3) { if (ORIG.has(n)) { n.nodeValue = ORIG.get(n); ORIG.delete(n); } }
+    else if (AORIG.has(n)) { var m = AORIG.get(n); Object.keys(m).forEach(function (a) { n.setAttribute(a, m[a]); }); AORIG.delete(n); }
+  }
+}
+new MutationObserver(function (list) {
+  if (LANG !== 'en') return;
+  list.forEach(function (m) {
+    if (m.type === 'attributes') trAttrs(m.target);
+    else m.addedNodes.forEach(function (n) { trTree(n); });
+  });
+}).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: AT });
+var TITLE0 = document.title;
+function applyLang(l) {
+  LANG = l; try { localStorage.setItem('mpj_lang', l); } catch (e) {}
+  document.documentElement.lang = l;
+  trRestore(); $('jrPick').hidden = true;
+  var pv = $('prov').value; renderProvinces(); $('prov').value = pv;
+  setMood(current, false); renderJournal(); jBanner(); tickQuotes();
+  var b = $('lang'); b.textContent = l === 'en' ? 'ไทย' : 'EN'; b.setAttribute('aria-label', l === 'en' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English');
+  if (l === 'en') { trTree(document.body); document.title = 'Mum Pak Jai · a quiet corner for your heart'; } else document.title = TITLE0;
+  if (typeof applyXmas === 'function') applyXmas();
+}
+$('lang').addEventListener('click', function () { applyLang(LANG === 'en' ? 'th' : 'en'); });
+if (LANG === 'en') applyLang('en');
 </script>
 </body>
 </html>
